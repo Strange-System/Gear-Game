@@ -41,7 +41,7 @@ const Fnt = {
 const player = {
   health: 100,
   maxHealth: 100,
-  statuses: ["manic"],
+  statuses: [],
   image: null,
   imageoverlay: null,
   imageoverlaytwo: null,
@@ -130,9 +130,9 @@ async function setup() {
 
   initGear();
 
-  cards.push(new Card(42 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card(50 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card(58 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,1,1], 42 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [0,0,0,1,0,1,1,0], 58 * Wper, 90 * Hper, 7 * Wper));
 
   loop();
 

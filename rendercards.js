@@ -49,22 +49,22 @@
     // and then a series of sub-lists for cards wherever else they may be.
 
 class Card {
-  constructor(x, y, w) {
+  constructor(title, TAb, WAb, RAb, CAb, PAb, SAb, playables, x, y, w) {
     this.x = x;
     this.y = y;
     this.w = w;
     this.zone = "hand";
-    this.title = "Card";
-    this.Tough = "test";
-    this.Wrath = 1;
-    this.Panic = 1;
-    this.Creative = 1;
-    this.Sorrow = 1;
-    this.Reason = 1;
+    this.title = String(title);
+    this.Tough = TAb;
+    this.Wrath = WAb;
+    this.Panic = PAb;
+    this.Creative = CAb;
+    this.Sorrow = SAb;
+    this.Reason = RAb;
     this.slot = null;
     this.handX = x;
     this.handY = y;
-    this.playable = [1,1,1,1,1,1,1,1];
+    this.playable = playables;
     this.energy = 0;
   }
 
