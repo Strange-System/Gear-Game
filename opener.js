@@ -130,9 +130,9 @@ async function setup() {
 
   initGear();
 
-  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,1,1], 42 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card("Test", "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [0,0,0,1,0,1,1,0], 58 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", 5, "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,1,1], 42 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", 25, "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", 100, "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [0,0,0,1,0,1,1,0], 58 * Wper, 90 * Hper, 7 * Wper));
 
   loop();
 

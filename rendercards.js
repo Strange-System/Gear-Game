@@ -49,7 +49,7 @@
     // and then a series of sub-lists for cards wherever else they may be.
 
 class Card {
-  constructor(title, TAb, WAb, RAb, CAb, PAb, SAb, playables, x, y, w) {
+  constructor(title, energy, TAb, WAb, RAb, CAb, PAb, SAb, playables, x, y, w) {
     this.x = x;
     this.y = y;
     this.w = w;
@@ -65,7 +65,7 @@ class Card {
     this.handX = x;
     this.handY = y;
     this.playable = playables;
-    this.energy = 0;
+    this.energy = energy;
   }
 
   get h() {
@@ -96,12 +96,15 @@ function rendercards() {
 
       textSize(cards[i].w * 0.15);
       drawcard(i);
-
+      
+      push();
       fill(0);
       noStroke();
       textAlign(CENTER, CENTER);
       textSize(cards[i].w * 0.15);
-      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4));
+      //with bettertext, even if text is aligned to right, the box is aligned to center, since rectMODE is still center
+      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
+      pop();
     }
   }
   // two separate for loops so that hand is rendered after play
@@ -124,12 +127,18 @@ function rendercards() {
       
       textSize(cards[i].w * 0.15);
       drawcard(i);
+      
 
+      //tried moving this inside drawcard(i); and the game wouldn't start
+      // I wish I knew why o_O
+      push();
       fill(0);
       noStroke();
       textAlign(CENTER, CENTER);
       textSize(cards[i].w * 0.15);
-      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4));
+      //with bettertext, even if text is aligned to right, the box is aligned to center, since rectMODE is still center
+      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
+      pop();
     }
   }
 
@@ -143,6 +152,7 @@ function rendercards() {
 }
 
 function drawcard(i) {
+// "draw" as in like, make the picture of, not as in draw from your deck
 
   let w = cards[i].w;
   let h = cards[i].h;
@@ -230,11 +240,6 @@ function drawcard(i) {
 
 
   push();
-  // energy cost display code goes here
-  pop();
-
-
-  push();
   stroke(255); 
   
   noFill(); 
@@ -245,6 +250,23 @@ function drawcard(i) {
   stroke(255);
   fill(255);
   rect(cards[i].x, cards[i].y-(cards[i].h*2/5), cards[i].w*11/12, cards[i].h*5/36, cards[i].w/12)
+  pop();
+
+  push();
+  strokeWeight(cards[i].w/30)
+  stroke('#92882b');
+  fill('#b1a64a');
+  translate(cards[i].x+cards[i].w/2.2, cards[i].y-cards[i].h/2.2);
+  circle(0, 0, cards[i].w/3);
+  stroke('#000000');
+  fill('#ffffff');
+  if (String(cards[i].energy).length <= 1) {
+    bettertext(String(cards[i].energy), cards[i].w/36, 0, cards[i].w/6, cards[i].w/6, true)
+  } else if (String(cards[i].energy).length <= 2) {
+    bettertext(String(cards[i].energy), cards[i].w/72, 0, cards[i].w/6, cards[i].w/6, true)
+  } else {
+    bettertext(String(cards[i].energy), cards[i].w/108, 0, cards[i].w/6, cards[i].w/6, true)
+  }
   pop();
 
   push();
@@ -324,8 +346,10 @@ function drawcard(i) {
     fill('#f6040a');
   }
   push();
+  const POCA = 1.2
+  //"push out corner arrow"
   scale(-1, 1);
-  translate(cards[i].w*11/23, cards[i].h*7/15);
+  translate(cards[i].w*11*POCA/23, cards[i].h*7*POCA/15);
   rotate(45);
   triangle(cards[i].w*10/24-xof, cards[i].h*7/15-yof, cards[i].w*13/24-xof, cards[i].h*8/15-yof, cards[i].w*13/24-xof, cards[i].h*6/15-yof)
   pop();
