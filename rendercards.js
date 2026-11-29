@@ -254,8 +254,8 @@ function drawcard(i) {
 
   push();
   strokeWeight(cards[i].w/30)
-  stroke('#92882b');
-  fill('#b1a64a');
+  stroke('#e09200');
+  fill('#ffa318');
   translate(cards[i].x+cards[i].w/2.2, cards[i].y-cards[i].h/2.2);
   circle(0, 0, cards[i].w/3);
   stroke('#000000');
