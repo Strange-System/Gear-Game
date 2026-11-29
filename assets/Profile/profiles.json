@@ -3,6 +3,6 @@
   "Panic": ["Fear", "Neutral", "Broken", "Manic"],
   "Wrath": ["Fear", "Neutral", "Manic"],
   "Sorrow": [],
-  "Reason": [],
+  "Reason": ["Fear", "Neutral", "Manic"],
   "Creative": []
 }
