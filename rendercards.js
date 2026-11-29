@@ -4,21 +4,14 @@
 
     // How to do this ^^^
     // Priority number 1: Make a class for "card" objects.
-    // Give these objects an x variable, a y variable, a w variable, and a h variable.
-    // The width/height ratio for the cards is 5:7 (or I've been using 4:5.6 which works too)
-    // Make sure the card's h is always the card's w*7/5. If you want, you could even
-    // entirely refrain from using an h variable and just always use w*7/5.
+    // DONE
 
     // Priority number 2: Give these card objects a "zone" variable.
     // This will measure where the card is. For now, it'll either be "play" or "hand"
     // but down the line it could also be "deck" or "discard" or more
+    // DONE
 
-    // Priority number 3: Give these cards an image variable. This will likely be
-    // changed down the line with a system that creates the picture based on the
-    // information of the card, but for now, use a placeholder.
-    // Give the card a variable for a string of its text as well.
-    // Down the line, this will be replaced by six for the six different
-    // modes a card can hypothetically be in, but just one is fine for now.
+    // Priority number 3: OUTDATED INSTRUCTION AND ALSO DONE
 
     // Priority number 4: Make it so any card that has a zone value of "hand" appears
     // at the bottom of the screen. You can either make it a maximum of 10, or make it
