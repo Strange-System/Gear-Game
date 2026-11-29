@@ -33,6 +33,22 @@ if (key === 'c') {
 if (key === 'p') {
   player.identity = "Panic"
 }
+
+if (key === 'm') {
+  if (player.statuses.includes("manic")) {
+    player.statuses = [];
+  } else {
+    player.statuses = ["manic"]
+  }
+}
+
+if (key === 'f') {
+  if (player.statuses.includes("fear")) {
+    player.statuses = [];
+  } else {
+    player.statuses = ["fear"]
+  }
+}
 }
 
 
