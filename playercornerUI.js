@@ -41,24 +41,21 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         let statusW= 190/propalscl * Wper; 
         let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
 
-        //end turn button
+      
         
-
-        push(); 
-
-    
-    //End Turn Button
+         push();
+        //End Turn Button
     push();
-    endTurn.X = portraitSize + (600/propalscl * Wper),
-    endTurn.Y = height - margin - portraitSize + (115/propalscl * Hper),
-    endTurn.W = 190/propalscl * Wper,
-    endTurn.H = 25/propalscl * Wper
+    endTurn.X = portraitSize + (600/propalscl * Wper);
+    endTurn.Y = height - margin - portraitSize + (115/propalscl * Hper);
+    endTurn.W = 190/propalscl * Wper;
+    endTurn.H = 25/propalscl * Wper;
     // I thought it might be more efficient to check if the values are different before
     // changing them: but apparently not! It's more efficient to change it to itself
     // than to check it first.
 
     // I also can't just do this upfront at the opener because these variables don't exist yet.
-    fill("red")
+    fill(playerTurn ? "red" : "grey")
     stroke(150,150,170)
     strokeWeight(2)
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
@@ -67,7 +64,10 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     textSize(14)
     textAlign(CENTER, CENTER)
     bettertext("End Turn", endTurn.X+endTurn.W/9, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
-    pop();
+    checkEndTurnButton()
+   pop()
+    
+
 
     // status box 
         //background 
@@ -147,6 +147,10 @@ fill(70, 25, 25);
   textAlign(LEFT, BOTTOM);
   bettertext("Health: " + health + " / " + maxHealth,
        healthX, healthY - 5/propalscl * Wper);
+
+
+
+
 
   pop();
 }
