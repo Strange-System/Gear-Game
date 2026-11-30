@@ -13,6 +13,7 @@ function draw() {
     textFont(Fnt[player.identity]);
   
   positionGear();
+  statCheckGear();
   for (let i = 0; i < gearslist.length; i++) {
   gearslist[i].personalfc++
   // this is something I would hope to put in temporary.js, but 
@@ -176,6 +177,12 @@ function positionGear() {
   } else {
     gearslist[i].progy = gearslist[i].y
   }
+  }
+}
+
+function statCheckGear() {
+  for (let i = 0; i < gearslist.length; i++) {
+    gearslist[i].pow = gearslist[i].basepow
   }
 }
 

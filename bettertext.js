@@ -13,7 +13,7 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
     }
     if (player.identity === "Creative") {
         xoff = Wper*txts*-1/200
-        yoff = Wper*txts*1/60
+        yoff = Wper*txts*1/40
     }
     if (player.identity === "Wrath") {
         xoff = Wper*txts*-1/80
