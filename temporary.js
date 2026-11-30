@@ -1,5 +1,6 @@
 let selectedCard = -1;
 let draggingCard = -1;
+// not sure if these variables still do anything but I'm scared to touch them ^^^
 
 function keyPressed() {
 if (key === 'n') {
