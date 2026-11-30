@@ -28,7 +28,7 @@ function draw() {
     // That's how I'd think to do this anyway.
 
 
-  if (playerTurn === false && gearslist[i].position % 1 === 0) {
+  if (Turn === "gear" && gearslist[i].position % 1 === 0) {
     // This is a messy system to rotate the gear in the mechanical looking way you see. vvv
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0

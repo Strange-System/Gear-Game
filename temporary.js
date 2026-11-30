@@ -51,7 +51,7 @@ if (key === 'f') {
   }
 }
 if (key === '1'){
-  playerTurn = true
+  Turn = "player"
 }
 }
 

@@ -55,7 +55,12 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     // than to check it first.
 
     // I also can't just do this upfront at the opener because these variables don't exist yet.
-    fill(playerTurn ? "red" : "grey")
+    if (Turn === "player") {
+      fill("red")
+    }
+    else if (Turn === "gear"){
+      fill("grey")
+    }
     stroke(150,150,170)
     strokeWeight(2)
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)

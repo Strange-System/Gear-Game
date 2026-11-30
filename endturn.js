@@ -1,4 +1,4 @@
-let playerTurn = true
+let Turn = "player"
 
 function checkEndTurnButton(){
     if (mouseX > endTurn.X && mouseX < endTurn.X + endTurn.W && mouseY > endTurn.Y && mouseY < endTurn.Y + endTurn.H){
@@ -9,7 +9,5 @@ function checkEndTurnButton(){
 }
 
  function endPlayerTurn(){
-    playerTurn = false;
-    
+    Turn = "gear";
  }
-
