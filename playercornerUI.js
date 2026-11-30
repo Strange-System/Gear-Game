@@ -42,23 +42,22 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
 
         //end turn button
-        let endTurnX= portraitSize + (600/propalscl * Wper);
-        let endTurnY= height - margin - portraitSize + (115/propalscl * Hper)
-        let endTurnW= 190/propalscl * Wper
-        let endTurnH= 25/propalscl * Wper
+        
 
         push(); 
 
     //End Turn Button
+    push();
     fill("red")
     stroke(150,150,170)
     strokeWeight(2)
-    rect(endTurnX, endTurnY, endTurnW, endTurnH, 8/propalscl * Wper)
+    rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
     // text on button
     fill("white")
     textSize(14)
     textAlign(CENTER, CENTER)
-    bettertext("End Turn", endTurnX + endTurnW/2, endTurnY + endTurnH/2)
+    bettertext("End Turn", endTurn.X + endTurn.W/2, endTurn.Y + endTurn.H/2)
+    pop();
 
     // status box 
         //background 

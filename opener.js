@@ -50,6 +50,13 @@ const player = {
   broken: false
 };
 
+const endTurn = {
+  X: portraitSize + (600/propalscl * Wper),
+  Y: height - margin - portraitSize + (115/propalscl * Hper),
+  W: 190/propalscl * Wper,
+  H: 25/propalscl * Wper,
+}
+
 let profiles = {};
 
 let pas = 1;
