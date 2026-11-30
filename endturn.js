@@ -10,5 +10,6 @@ function checkEndTurnButton(){
 
  function endPlayerTurn(){
     playerTurn = false;
-
+    
  }
+

@@ -20,7 +20,7 @@ function draw() {
   // it's built-in so I can't.
   // key === 'z' is going to be replaced with the "end of turn" condition
   // that will be added later.
-  if (key === 'z' && gearslist[i].position % 1 === 0) {
+  if (playerTurn === false && gearslist[i].position % 1 === 0) {
     // This is a messy system to rotate the gear in the mechanical looking way you see. vvv
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0

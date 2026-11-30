@@ -50,6 +50,9 @@ if (key === 'f') {
     player.statuses = ["fear"]
   }
 }
+if (key === '1'){
+  playerTurn = true
+}
 }
 
 
