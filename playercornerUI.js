@@ -65,7 +65,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     fill("white")
     textSize(14)
     textAlign(CENTER, CENTER)
-    bettertext("End Turn", endTurn.X + endTurn.W/2, endTurn.Y + endTurn.H/2, endTurn.W, endTurn.H, true)
+    bettertext("End Turn", endTurn.X+endTurn.W/9, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
     pop();
 
     // status box 
