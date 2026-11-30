@@ -9,5 +9,8 @@ function checkEndTurnButton(){
 }
 
  function endPlayerTurn(){
+    for (let g of gearslist){
+        g.rotationsDone = 0;
+    }
     Turn = "gear";
  }
