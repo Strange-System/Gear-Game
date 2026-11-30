@@ -51,10 +51,10 @@ const player = {
 };
 
 const endTurn = {
-  X: portraitSize + (600/propalscl * Wper),
-  Y: height - margin - portraitSize + (115/propalscl * Hper),
-  W: 190/propalscl * Wper,
-  H: 25/propalscl * Wper,
+  X: 0,
+  Y: 0,
+  W: 0,
+  H: 0
 }
 
 let profiles = {};
