@@ -20,18 +20,15 @@ function draw() {
   // it's built-in so I can't.
   // key === 'z' is going to be replaced with the "end of turn" condition
   // that will be added later.
-<<<<<<< Updated upstream
-  if (playerTurn === false && gearslist[i].position % 1 === 0) {
-=======
 
-    // ETHAN: replace key === 'z' with a way to detect that it is in the "gear rotation" phase,
+    // ETHAN: at some point, replace playerTurn === false with a way to detect that it is in the "gear rotation" phase,
     // and that the previous rotation has finished 0.25 seconds ago or more, OR that its the
     // first rotation of the phase.
 
-    // That's how I'd think to do this anyway. 
+    // That's how I'd think to do this anyway.
 
-  if (key === 'z' && gearslist[i].position % 1 === 0) {
->>>>>>> Stashed changes
+
+  if (playerTurn === false && gearslist[i].position % 1 === 0) {
     // This is a messy system to rotate the gear in the mechanical looking way you see. vvv
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0
