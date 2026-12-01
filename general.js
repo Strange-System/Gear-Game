@@ -29,11 +29,11 @@ function draw() {
 
 
   if (Turn === "gear" && gearslist[i].rotationsDone < gearslist[i].rpt &&gearslist[i].position % 1 === 0) {
-    // This is a messy system to rotate the gear in the mechanical looking way you see. vvv
+    //This is a messy system to rotate the gear in the mechanical looking way you see. vvv
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0
     gearslist[i].rotationsDone++
-    console.log("rotation started, done =", gearslist[i].rotationsDone, "rpt =", gearslist[i].rpt)
+    console.log("ZZZ gear", i, "done", gearslist[i].rotationsDone, "rpt", gearslist[i].rpt, "total gears", gearslist.length);
   }
     // Basically, if it's not snapped into one of the 8 main positions,
     // and is somewhere in between, that means keep rotating.
