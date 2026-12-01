@@ -29,6 +29,8 @@ const gearslist = [];
 // Don't get overwhelmed, it sounds like a lot but I promise you can keep up.
 const cards = [];
 
+let animSpeed = 1;
+
 const Fnt = {
   Tough: null,
   Wrath: null,

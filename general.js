@@ -1,4 +1,5 @@
 function draw() {
+  animSpeed = 0.6 * 60 * deltaTime / 1000
   drawBG();
   if (!gearslist[0].file) {return}
   // If the gear image hasn't loaded yet everything explodes :( so this line fixes that
@@ -21,7 +22,7 @@ function draw() {
   fill('white');
   textSize(20);
   textAlign(LEFT, TOP);
-  bettertext("FPS: " + (frameRate().toFixed(1)), 1*Wper, 1*Hper);
+  bettertext("FPS: " + round(frameRate()), 1*Wper, 1*Hper);
   pop();
 
   for (let i = 0; i < gearslist.length; i++) {
