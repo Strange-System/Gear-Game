@@ -33,7 +33,7 @@ function draw() {
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0
     gearslist[i].rotationsDone++
-    console.log("ZZZ gear", i, "done", gearslist[i].rotationsDone, "rpt", gearslist[i].rpt, "total gears", gearslist.length);
+    
   }
     // Basically, if it's not snapped into one of the 8 main positions,
     // and is somewhere in between, that means keep rotating.
