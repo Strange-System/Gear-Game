@@ -14,6 +14,8 @@ let EMPTYSLOT;
 // This is the picture of a bubble of an empty slot
 let cardTemplate;
 
+let emptyMagnify;
+
 let profileerrorimg;
 //the image that'll show if no sprites for the profile are found
 
@@ -98,6 +100,14 @@ let creativeName = "Creative";
 let panicName = "Panic";
 let sorrowName = "Sorrow";
 
+const magnifyLens = {
+  empty: null,
+  x: 0,
+  y: 0,
+  w: 0,
+  h: 0,
+}
+
 async function setup() {
   if (windowWidth * 9 / 16 < windowHeight) {
     createCanvas(windowWidth, windowWidth * 9 / 16);
@@ -123,6 +133,13 @@ async function setup() {
   EMPTYSLOT = await loadImage("./assets/Cards/emptyslot.png");
   cardTemplate = await loadImage("./assets/Cards/cardTemplate.png");
   profileerrorimg = await loadImage("./assets/Profile/ProfileError.png")
+  emptyMagnify = await loadImage("./assets/EmptyMagnify.png")
+
+  magnifyLens.empty = emptyMagnify
+  magnifyLens.x = 2 * Wper
+  magnifyLens.y = 2 * Wper
+  magnifyLens.w = 30 * Hper
+  magnifyLens.h = 30 * Hper
 
   gsnd123 = floor(random(1,4));
 

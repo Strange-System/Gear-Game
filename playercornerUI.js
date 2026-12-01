@@ -77,8 +77,12 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
   fill (0);
   stroke(180);
   strokeWeight(2/9.29 * Hper);
-  rect(margin, height - margin - portraitSize,
-       portraitSize, portraitSize, 8/propalscl * Wper);
+  const portx = margin
+  const porty = height - margin - portraitSize
+  const portw = portraitSize
+  const porth = portraitSize
+  rect(portx, porty,
+       portw, porth, 8/propalscl * Wper);
 
   // player profile name
   rect(margin, height - margin - portraitSize - (45/propalscl * Hper),
@@ -166,6 +170,8 @@ fill(70, 25, 25);
 
 
   pop();
+
+  magnify(portx, porty, portw, porth, propalscl, playerImage);
 }
 
 function chooseprofileimage() {
@@ -236,4 +242,48 @@ let onepercent = floor(random(1,101))
   if (millis() - latestprofanim >= 200/pas) {
     latestprofanim = millis();
   }
+}
+
+function magnify(portx, porty, portw, porth, propalscl, playerImage) {
+  push();
+  imageMode(CORNER);
+  rectMode(CENTER);
+  textAlign(CENTER, CENTER);
+  if (mouseX > portx &&
+      mouseX < portx + portw &&
+      mouseY > porty &&
+      mouseY < porty + porth) {
+        fill (0);
+        stroke(180);
+        strokeWeight(3/9.29 * Hper);
+        rectMode(CORNER);
+        rect(magnifyLens.x, magnifyLens.y, magnifyLens.w, magnifyLens.h, 12/propalscl * Wper);
+
+  if (playerImage !== null) {
+    push();
+    imageMode(CORNER);
+    image(playerImage, magnifyLens.x + magnifyLens.w/18, magnifyLens.y + magnifyLens.h/18, magnifyLens.w*8/9, magnifyLens.h*8/9);
+    pop();
+  }
+  if (player.imageoverlay !== null) {
+    push();
+    imageMode(CORNER);
+    image(player.imageoverlay, magnifyLens.x + magnifyLens.w/18, magnifyLens.y + magnifyLens.h/18, magnifyLens.w*8/9, magnifyLens.h*8/9);
+    pop();
+  }
+  if (player.imageoverlaytwo !== null) {
+    push();
+    imageMode(CORNER);
+    image(player.imageoverlaytwo, magnifyLens.x + magnifyLens.w/18, magnifyLens.y + magnifyLens.h/18, magnifyLens.w*8/9, magnifyLens.h*8/9);
+    pop();
+  }
+
+
+  } else {
+    image(magnifyLens.empty, magnifyLens.x, magnifyLens.y, magnifyLens.w, magnifyLens.h)
+    fill(white);
+    noStroke();
+    bettertext("Nothing to magnify", magnifyLens.x + magnifyLens.w/2, magnifyLens.y + magnifyLens.h/2, magnifyLens.w*0.7, magnifyLens.h*0.7, true)
+  }
+  pop();
 }
