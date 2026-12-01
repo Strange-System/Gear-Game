@@ -137,25 +137,26 @@ function draw() {
 }
 
 function drawBG() {
-  // This all makes a changing gradient background. This is likely going to be changed
-  // with a far more interesting background down the line.
+  // This was dropping the frames, as it turns out. Time to optimize!
+  // This is the newly optimized version vvv
   push()
   noStroke()
   const BottomGray = color(11, 11, 11)
   const BottomRed = color(31, 0, 0)
   const TopPurple = color(24, 0, 31)
   const TopDark = color(10, 10, 24)
-  const darkTweenFactor = sin((((frameCount % 2000) / 1000)-1)*180);
+  const darkTweenFactor = (sin((((frameCount % 2000) / 1000)-1)*180) + 1) / 2;
   let c1 = lerpColor(TopDark, TopPurple, darkTweenFactor);
-  const lightTweenFactor = sin((((frameCount % 1200) / 600)-1)*180);
+  const lightTweenFactor = (sin((((frameCount % 1200) / 600)-1)*180) + 1) / 2;
   let c2 = lerpColor(BottomGray, BottomRed, lightTweenFactor);
-  const stripeHeight = 1;
-  for (let y = 0; y < height; y += stripeHeight) {
-    let inter = y / height;
-    let c = lerpColor(c1, c2, inter);
-    fill(c);
-    rect(0, y, width, stripeHeight);
-  }
+  const ctx = drawingContext;
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, height);
+  gradient.addColorStop(0, c1.toString());
+  gradient.addColorStop(1, c2.toString());
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
   pop();  
 }
 
