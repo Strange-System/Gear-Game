@@ -280,10 +280,25 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
 
 
   } else {
+    let magnified = false;
+    
+    for (let i = 0; i < cards.length; i++) {
+    let card = cards[i];
+
+    if (mouseX > card.x - card.w/2 &&
+      mouseX < card.x + card.w/2 &&
+      mouseY > card.y - card.h/2 &&
+      mouseY < card.y + card.h/2 &&
+      card.zone === "hand") {
+        magnified = true;
+      }
+    }
+    if (magnified === false) {
     image(magnifyLens.empty, magnifyLens.x, magnifyLens.y, magnifyLens.w, magnifyLens.h)
     fill(white);
     noStroke();
     bettertext("Nothing to magnify", magnifyLens.x + magnifyLens.w/2, magnifyLens.y + magnifyLens.h/2, magnifyLens.w*0.7, magnifyLens.h*0.7, true)
+    }
   }
   pop();
 }
