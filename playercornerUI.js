@@ -70,7 +70,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     bettertext("No Status Effects", statusX + 10/propalscl * Wper, statusY - statusH + 10/propalscl * Wper);
   } else {
     for (let i = 0; i < statuses.length; i++) {
-      tbetertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
+      bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
     }} 
  
  // player portrait box
