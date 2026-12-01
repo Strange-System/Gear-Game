@@ -159,7 +159,7 @@ async function setup() {
   cards.push(new Card("Test", 25, "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("Test", 100, "Tough Ability", "Wrath Ability", "Reason Ability", "Creative Ability", "Panic Ability", "Sorrow Ability", [0,0,0,1,0,1,1,0], 60 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("Also a test", 10, null, null, null, "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,0,0,0,0,0,1], 70 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card("Also a test", 15, "Tough Ability", null, null, null, null, "Sorrow Ability", [1,1,1,0,0,0,0,1], 80 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("But oh dear, what happens if you put a lot of text in?", 15, "Tough Ability", null, null, null, null, "Sorrow Ability", [1,1,1,0,0,0,0,1], 80 * Wper, 90 * Hper, 7 * Wper));
 
   loop();
 

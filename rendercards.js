@@ -124,14 +124,7 @@ function rendercards() {
 
       //tried moving this inside drawcard(i); and the game wouldn't start
       // I wish I knew why o_O
-      push();
-      fill(0);
-      noStroke();
-      textAlign(CENTER, CENTER);
-      textSize(cards[i].w * 0.15);
-      //with bettertext, even if text is aligned to right, the box is aligned to center, since rectMODE is still center
-      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
-      pop();
+
     }
   }
 
@@ -261,6 +254,14 @@ function drawcard(i) {
     bettertext(String(cards[i].energy), cards[i].w/108, 0, cards[i].w/6, cards[i].w/6, true)
   }
   pop();
+
+    push();
+    fill(0);
+    noStroke();
+    textAlign(CENTER, CENTER);
+    textSize(cards[i].w * 0.15);
+    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
+    pop();
 
   push();
   strokeWeight(cards[i].w/50)
