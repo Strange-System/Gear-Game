@@ -44,6 +44,7 @@ function makeGear() {
     // will be able to modify this, cards, opponents, etc etc.
     // Every gear should rotate once per rpt at the end of its turn.
 rotationsDone: 0,
+// This counts how many rotations a gear has done in its turn, one is added after each rotation and stops when it equals rpt.
         // I got all this one covered vvv -Zoy
 
     // TODO: make these three bottommost parts of the gear actually do their things.

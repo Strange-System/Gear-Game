@@ -27,14 +27,26 @@ function draw() {
 
     // That's how I'd think to do this anyway.
 
-
-  if (Turn === "gear" && gearslist[i].rotationsDone < gearslist[i].rpt &&gearslist[i].position % 1 === 0) {
+//this checks what turn it is, what gear is active, and if the gear has done all its rotations for the turn. If not, it rotates the gear.
+  if (Turn === "gear" && activeGear === i && gearslist[i].rotationsDone < gearslist[i].rpt &&gearslist[i].position % 1 === 0) {
     //This is a messy system to rotate the gear in the mechanical looking way you see. vvv
     gearslist[i].position += (1 / 105)
     gearslist[i].rotanimcount = 0
     gearslist[i].rotationsDone++
-    
   }
+  // This turns the gears one at a time
+  if (Turn === "gear") {
+    let g = gearslist[activeGear]
+    // if there are no more gears to rotate, it goes back to the players turn, this will be switched to enemy later
+    if (g === undefined) {
+      Turn = "player"
+    }
+    // checks if the gear has done all its rotations and if its finished rotating, then moves on to the next gear
+    else if (g.rotationsDone >= g.rpt && g.position % 1 === 0){
+      activeGear++
+    }
+  }
+
     // Basically, if it's not snapped into one of the 8 main positions,
     // and is somewhere in between, that means keep rotating.
     // rotanimcount is to make sure it rotates exponentially for the correct number of frames.
