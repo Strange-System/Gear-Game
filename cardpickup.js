@@ -40,12 +40,20 @@ if (distance < closestDistance) {
 }
 if (closestSlot !== null
   && closestDistance < closestSlot.w * 0.75
-  && player.heldcard.playable[closestSlot.pos]) {
+  && player.heldcard.playable[closestSlot.pos]
+  && player.heldcard.energy <= (closestSlot.gear.pow - closestSlot.gear.powused)) {
   player.heldcard.x = closestSlot.x;
   player.heldcard.y = closestSlot.y;
   closestSlot.card = player.heldcard;
   player.heldcard.slot = closestSlot
   player.heldcard.zone = "play";
+} else if (closestSlot !== null
+  && closestDistance < closestSlot.w * 0.75
+  && player.heldcard.playable[closestSlot.pos]
+  && player.heldcard.energy > (closestSlot.gear.pow - closestSlot.gear.powused)) {
+  closestSlot.gear.displayfailtopay = 1;
+  player.heldcard.x = player.heldcard.handX;
+  player.heldcard.y = player.heldcard.handY;
 } else {
   player.heldcard.x = player.heldcard.handX;
   player.heldcard.y = player.heldcard.handY;

@@ -14,6 +14,16 @@ function draw() {
   
   positionGear();
   statCheckGear();
+  calculateCards();
+
+  push();
+  noStroke();
+  fill('white');
+  textSize(20);
+  textAlign(LEFT, TOP);
+  bettertext("FPS: " + (frameRate().toFixed(1)), 1*Wper, 1*Hper);
+  pop();
+
   for (let i = 0; i < gearslist.length; i++) {
   gearslist[i].personalfc++
   // this is something I would hope to put in temporary.js, but 
@@ -84,7 +94,16 @@ function draw() {
     textAlign(CENTER, CENTER);
     textSize(gearslist[i].progdia/15);
     noStroke();
-    fill (255, 255, 255);
+    if (gearslist[i].displayfailtopay < 0) {
+      gearslist[i].displayfailtopay = 0
+    }
+    const white = color('white')
+    const red = color('red')
+    const powusedcolor = lerpColor(white, red, gearslist[i].displayfailtopay)
+    fill (powusedcolor);
+    if (gearslist[i].displayfailtopay > 0) {
+      gearslist[i].displayfailtopay -= 0.02
+    }
     bettertext(`${gearslist[i].powused}`, -gearslist[i].progdia/13, -gearslist[i].progdia/17,);
     fill (255, 128, 13);
     bettertext(`${gearslist[i].pow}`, -gearslist[i].progdia/13, gearslist[i].progdia/17,);
@@ -206,6 +225,7 @@ function positionGear() {
 function statCheckGear() {
   for (let i = 0; i < gearslist.length; i++) {
     gearslist[i].pow = gearslist[i].basepow
+    // As more methods of modifying a gear's power are created, this will get more complex ^^
   }
 }
 

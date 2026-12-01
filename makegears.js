@@ -45,6 +45,9 @@ function makeGear() {
     // Every gear should rotate once per rpt at the end of its turn.
     rotationsDone: 0,
     // This counts how many rotations a gear has done in its turn, one is added after each rotation and stops when it equals rpt.
+    displayfailtopay: 0
+    // this will measure whether it should have the visual for failing to support a card's energy cost. Not actually a boolean! 1 means full display, 0 means no display,
+    // but anything in between means the display is fading
 
 };
   gear.y = 50 * Hper
@@ -65,12 +68,12 @@ function makeGear() {
   }
   for (let i = 0; i < 8; i++) {
     // makes 8 slots.
-    gear.slots.push(makeSlot(i));
+    gear.slots.push(makeSlot(i, gear));
   }
   return gear;
 }
 
-function makeSlot(i) {
+function makeSlot(i, gear) {
   const slot = {
     file: EMPTYSLOT,
     w: 0,
@@ -80,10 +83,11 @@ function makeSlot(i) {
     // pos is where on the gear this is, and it works despite rotation to measure where on the 8 spaces it is. If the gear is mid-rotation, this is a fractional value.
     // this doubles as a check to make it so you can't place cards on a moving gear.
     // 0 is the center right, 1 is one clockwise movement from there, and so on till 7.
-    // this matches the order in the list for "legal slots" for cards.
+    // this matches the order in the list for "legal slots" for cards. vvv
     pos: i,
-    //Kai's null variable for the slot to hold a card object, now being used for circular reference
+    //Kai's null variable for the slot to hold a card object, now being used for circular reference vvv
     card: null,
+    gear: gear
     // down the line, more variables will be added
     // including one which may contain a card object
     // that defines the slot's behavior.
