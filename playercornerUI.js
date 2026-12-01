@@ -46,10 +46,10 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
          push();
         //End Turn Button
     push();
-    endTurn.X = portraitSize + (600/propalscl * Wper);
-    endTurn.Y = height - margin - portraitSize + (115/propalscl * Hper);
-    endTurn.W = 190/propalscl * Wper;
-    endTurn.H = 25/propalscl * Wper;
+    endTurn.X = margin;
+    endTurn.Y = height - margin - portraitSize - (90/propalscl * Hper);
+    endTurn.W = portraitSize;
+    endTurn.H = portraitSize/4;
     // I thought it might be more efficient to check if the values are different before
     // changing them: but apparently not! It's more efficient to change it to itself
     // than to check it first.
@@ -94,8 +94,8 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
       bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
     }} 
  
- // player portrait 
-    fill (0);
+ // player portrait box
+  fill (0);
   stroke(180);
   strokeWeight(2);
   rect(margin, height - margin - portraitSize,

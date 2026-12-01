@@ -5,6 +5,10 @@ if (player.heldcard !== false) {
  }
 }
 
+function mouseDragged() {
+  mouseMoved();
+}
+
 //Kai's Code for card placement and selection
 function mousePressed() {
   if (checkEndTurnButton()) return;

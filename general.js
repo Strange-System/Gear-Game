@@ -103,9 +103,7 @@ function drawCursor() {
   pop();
 };
 
-      // Important: I have created a card template file you can use.
-      // the filename is cardTemplate.png
-      // the variable name is cardTemplate
+
 
 // TODO: add a hand of cards. Make it so if you click a card in your hand,
 // clicking a slot moves the card into the slot and places it there.
