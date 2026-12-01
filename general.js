@@ -84,51 +84,6 @@ function gearsMakeSound() {
       }
 }
 
-function positionGear() {
-  for (let i = 0; i < gearslist.length; i++) {
-  gearslist[i].dia = 95 * Wper / (gearslist.length + 2)
-  gearslist[i].x = (100/(gearslist.length+1))*(i+1) * Wper
-  // this part is the most fundamental to the gear positioning.
-  // It decides how big a gear SHOULD be, and where it should be,
-  // based on how many there are and which of that list
-  // this gear is.
-
-  // Everything below in this function is wacky.
-  // I did not yet know about the lerp function when I made this.
-  // So basically I made a really messy way to create
-  // a logarithmic progression of movement.
-  // x and y and dia are what those things SHOULD be.
-  // progx, progy, and progdia are what those things ARE.
-
-  // This is the dia one.
-  if (gearslist[i].progdia < (gearslist[i].dia - (1 * Wper))) {
-    gearslist[i].progdia = min(gearslist[i].progdia += (((gearslist[i].dia - gearslist[i].progdia) / 10) + Wper / 2) * animSpeed, gearslist[i].dia);
-  } else if (gearslist[i].progdia > (gearslist[i].dia + (1 * Wper))) {
-    gearslist[i].progdia = max(gearslist[i].progdia += (((gearslist[i].dia - gearslist[i].progdia) / 10) - Wper / 2) * animSpeed, gearslist[i].dia);
-  } else {
-    gearslist[i].progdia = gearslist[i].dia
-  }
-
-  // This is the x one.
-  if (gearslist[i].progx < (gearslist[i].x - (1 * Wper))) {
-    gearslist[i].progx = min(gearslist[i].progx += (((gearslist[i].x - gearslist[i].progx) / 10) + Wper / 2) * animSpeed, gearslist[i].x);
-  } else if (gearslist[i].progx > (gearslist[i].x + (1 * Wper))) {
-    gearslist[i].progx = max(gearslist[i].progx += (((gearslist[i].x - gearslist[i].progx) / 10) - Wper / 2) * animSpeed, gearslist[i].x);
-  } else {
-    gearslist[i].progx = gearslist[i].x
-  }
-    
-  // this is the y one.
-  if (gearslist[i].progy < (gearslist[i].y - (1 * Hper))) {
-    gearslist[i].progy = min(gearslist[i].progy += (((gearslist[i].y - gearslist[i].progy) / 10) + Hper / 2) * animSpeed, gearslist[i].y);
-  } else if (gearslist[i].progy > (gearslist[i].y + (1 * Hper))) {
-    gearslist[i].progy = max(gearslist[i].progy += (((gearslist[i].y - gearslist[i].progy) / 10) - Hper / 2) * animSpeed, gearslist[i].y);
-  } else {
-    gearslist[i].progy = gearslist[i].y
-  }
-  }
-}
-
 function statCheckGear() {
   for (let i = 0; i < gearslist.length; i++) {
     gearslist[i].pow = gearslist[i].basepow
