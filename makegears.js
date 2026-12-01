@@ -89,10 +89,11 @@ function makeSlot(i, gear) {
     pos: i,
     //Kai's null variable for the slot to hold a card object, now being used for circular reference vvv
     card: null,
-    gear: gear
+    gear: gear,
     // down the line, more variables will be added
     // including one which may contain a card object
     // that defines the slot's behavior.
+    displayinvalidplay: 0
 
 };
   return slot;

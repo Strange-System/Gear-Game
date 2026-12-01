@@ -88,6 +88,9 @@ let GearSounds = {
 // This thing is a mess, you don't really need to understand it
 // unless you want to add more sounds, in which case just follow the format.
 
+let white
+let red
+
 async function setup() {
   if (windowWidth * 9 / 16 < windowHeight) {
     createCanvas(windowWidth, windowWidth * 9 / 16);
@@ -101,6 +104,8 @@ async function setup() {
   imageMode(CENTER);
   Wper = width / 100;
   Hper = height / 100;
+  white = color(255, 255, 255)
+  red = color(255, 0, 0)
   GEARIMAGE = await loadImage("./assets/Gear.png");
   Fnt.Tough = await loadFont("./assets/Fonts/InstrumentSerif-Regular.ttf");
   Fnt.Wrath = await loadFont("./assets/Fonts/Caveat/Caveat-Bold.ttf");

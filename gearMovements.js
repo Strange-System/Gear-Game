@@ -65,8 +65,6 @@ function shiftAndDrawGear(i) {
     if (gearslist[i].displayfailtopay < 0) {
       gearslist[i].displayfailtopay = 0
     }
-    const white = color('white')
-    const red = color('red')
     const powusedcolor = lerpColor(white, red, gearslist[i].displayfailtopay)
     fill (powusedcolor);
     if (gearslist[i].displayfailtopay > 0) {
@@ -89,7 +87,13 @@ function shiftAndDrawGear(i) {
     gearslist[i].slots[j].y = (gearslist[i].progdia / 2) * sin((gearslist[i].slots[j].pos * 45) + sin((animFrame/2.1 + 90)+(i*72))) + (gearslist[i].progy + (Hper * 0.5 * (sin((animFrame * 1.5)+(i*72)))))
     
     if (gearslist[i].slots[j].card === null) {
-    image(gearslist[i].slots[j].file, gearslist[i].slots[j].x, gearslist[i].slots[j].y, gearslist[i].slots[j].w, gearslist[i].slots[j].h);
+    push();
+    tint(lerpColor(white, red, gearslist[i].slots[j].displayinvalidplay));
+    image(gearslist[i].slots[j].file, gearslist[i].slots[j].x + (sin((gearslist[i].slots[j].displayinvalidplay ** 2)* 720) * gearslist[i].slots[j].w/20), gearslist[i].slots[j].y, gearslist[i].slots[j].w, gearslist[i].slots[j].h);
+    if (gearslist[i].slots[j].displayinvalidplay > 0) {
+      gearslist[i].slots[j].displayinvalidplay = Math.max(0, gearslist[i].slots[j].displayinvalidplay - 0.04 * animSpeed);
+    }
+    pop();
     }
 
   }

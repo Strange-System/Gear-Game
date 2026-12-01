@@ -60,6 +60,21 @@ if (closestSlot !== null
   closestSlot.gear.displayfailtopay = 1;
   player.heldcard.x = player.heldcard.handX;
   player.heldcard.y = player.heldcard.handY;
+} else if (closestSlot !== null
+  && closestDistance < closestSlot.w * 0.75
+  && !player.heldcard.playable[closestSlot.pos]
+  && player.heldcard.energy <= (closestSlot.gear.pow - closestSlot.gear.powused)) {
+  closestSlot.displayinvalidplay = 1;
+  player.heldcard.x = player.heldcard.handX;
+  player.heldcard.y = player.heldcard.handY;
+} else if (closestSlot !== null
+  && closestDistance < closestSlot.w * 0.75
+  && !player.heldcard.playable[closestSlot.pos]
+  && player.heldcard.energy > (closestSlot.gear.pow - closestSlot.gear.powused)) {
+  closestSlot.gear.displayfailtopay = 1;
+  closestSlot.displayinvalidplay = 1;
+  player.heldcard.x = player.heldcard.handX;
+  player.heldcard.y = player.heldcard.handY;
 } else {
   player.heldcard.x = player.heldcard.handX;
   player.heldcard.y = player.heldcard.handY;
