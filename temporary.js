@@ -50,8 +50,24 @@ if (key === 'f') {
     player.statuses = ["fear"]
   }
 }
-if (key === '1'){
+if (key === '1' && keyIsDown(SHIFT)){
   Turn = "player"
+}
+
+if (key === '1' && keyIsDown(ALT)) {
+  frameRate(60); // 60 FPS
+}
+
+if (key === '2' && keyIsDown(ALT)) {
+  frameRate(30); // 30 FPS
+}
+
+if (key === '3' && keyIsDown(ALT)) {
+  frameRate(15); // 15 FPS
+}
+
+if (key === '4' && keyIsDown(ALT)) {
+  frameRate(10); // 10 FPS
 }
 }
 

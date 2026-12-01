@@ -29,7 +29,11 @@ const gearslist = [];
 // Don't get overwhelmed, it sounds like a lot but I promise you can keep up.
 const cards = [];
 
+// animSpeedMulti changes the speed of all animations except player profile animations vvv
+const animSpeedMulti = 0.6;
 let animSpeed = 1;
+let animFrame = 0;
+// a framecount that adjusts for framerate to instead count time ^^^
 
 const Fnt = {
   Tough: null,

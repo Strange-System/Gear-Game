@@ -13,7 +13,7 @@ function makeGear() {
     position: 0,
     // A variable 0-7 to determine what rotation the gear is at
     // and therefore what prong is up top.
-    rotanimcount: 0,
+    rotanimprog: -1,
     // A janky variable used to make sure the gear rotates the right amount
     personalfc: 0,
     // personal frame count. Calculates the age of the gear.
@@ -45,9 +45,11 @@ function makeGear() {
     // Every gear should rotate once per rpt at the end of its turn.
     rotationsDone: 0,
     // This counts how many rotations a gear has done in its turn, one is added after each rotation and stops when it equals rpt.
-    displayfailtopay: 0
+    displayfailtopay: 0,
     // this will measure whether it should have the visual for failing to support a card's energy cost. Not actually a boolean! 1 means full display, 0 means no display,
     // but anything in between means the display is fading
+    initpos: 0,
+    // This will tell the new and improved rotation system where it started
 
 };
   gear.y = 50 * Hper

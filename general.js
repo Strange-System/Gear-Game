@@ -1,6 +1,8 @@
 function draw() {
-  animSpeed = 0.6 * 60 * deltaTime / 1000
+  animSpeed = animSpeedMulti * 60 * deltaTime / 1000
+  animFrame += animSpeed;
   drawBG();
+
   if (!gearslist[0].file) {return}
   // If the gear image hasn't loaded yet everything explodes :( so this line fixes that
 
@@ -27,105 +29,8 @@ function draw() {
 
   for (let i = 0; i < gearslist.length; i++) {
   gearslist[i].personalfc++
-  // this is something I would hope to put in temporary.js, but 
-  // it's built-in so I can't.
-  // key === 'z' is going to be replaced with the "end of turn" condition
-  // that will be added later.
-
-    // ETHAN: at some point, replace playerTurn === false with a way to detect that it is in the "gear rotation" phase,
-    // and that the previous rotation has finished 0.25 seconds ago or more, OR that its the
-    // first rotation of the phase.
-
-    // That's how I'd think to do this anyway.
-
-//this checks what turn it is, what gear is active, and if the gear has done all its rotations for the turn. If not, it rotates the gear.
-  if (Turn === "gear" && activeGear === i && gearslist[i].rotationsDone < gearslist[i].rpt &&gearslist[i].position % 1 === 0) {
-    //This is a messy system to rotate the gear in the mechanical looking way you see. vvv
-    gearslist[i].position += (1 / 105)
-    gearslist[i].rotanimcount = 0
-    gearslist[i].rotationsDone++
-  }
-  // This turns the gears one at a time
-  if (Turn === "gear") {
-    let g = gearslist[activeGear]
-    // if there are no more gears to rotate, it checks power and all that jazz then it goes back to the players turn, this will be switched to enemy later
-    if (g === undefined) {
-      addGear()
-      Turn = "player"
-    }
-    // checks if the gear has done all its rotations and if its finished rotating, then moves on to the next gear
-    else if (g.rotationsDone >= g.rpt && g.position % 1 === 0){
-      activeGear++
-    }
-  }
-
-    // Basically, if it's not snapped into one of the 8 main positions,
-    // and is somewhere in between, that means keep rotating.
-    // rotanimcount is to make sure it rotates exponentially for the correct number of frames.
-    // tbh this system is a mess, but if it works it works
-  if (gearslist[i].position % 1 !== 0) {
-      gearslist[i].position += gearslist[i].rotanimcount / 105
-    if (gearslist[i].rotanimcount === 10) {
-      gearsMakeSound();
-    }
-      if (gearslist[i].rotanimcount === 14) {
-        gearslist[i].position += 0.1
-        gearslist[i].position = floor(gearslist[i].position);
-        gearslist[i].rotanimcount = 0
-      }
-    gearslist[i].rotanimcount++
-    }
-    // This stuff here is for passive movement vvv
-    push();
-    translate(gearslist[i].progx, gearslist[i].progy + (Hper * 0.5 * (sin((frameCount * 1.5)+(i*72)))));
-    push ();
-    rotate((gearslist[i].position * 45) + sin((frameCount/2.1 + 90)+(i*72)));
-    // Then this next line vvv places the image with those pieces.
-  image(gearslist[i].file, 0, 0, gearslist[i].progdia, gearslist[i].progdia);
-  pop ();
-    push();
-    noStroke();
-    fill(0);
-    circle(0, 0, gearslist[i].progdia/3);
-    stroke(255);
-    noFill();
-    strokeWeight(gearslist[i].progdia/100);
-    line(0, -gearslist[i].progdia/6, 0, gearslist[i].progdia/6);
-    line(0, 0, -gearslist[i].progdia/6, 0);
-    textAlign(CENTER, CENTER);
-    textSize(gearslist[i].progdia/15);
-    noStroke();
-    if (gearslist[i].displayfailtopay < 0) {
-      gearslist[i].displayfailtopay = 0
-    }
-    const white = color('white')
-    const red = color('red')
-    const powusedcolor = lerpColor(white, red, gearslist[i].displayfailtopay)
-    fill (powusedcolor);
-    if (gearslist[i].displayfailtopay > 0) {
-      gearslist[i].displayfailtopay -= 0.02
-    }
-    bettertext(`${gearslist[i].powused}`, -gearslist[i].progdia/13, -gearslist[i].progdia/17,);
-    fill (255, 128, 13);
-    bettertext(`${gearslist[i].pow}`, -gearslist[i].progdia/13, gearslist[i].progdia/17,);
-    textSize(gearslist[i].progdia/8);
-    fill (35, 120, 65);
-    bettertext(`${gearslist[i].rpt}`, gearslist[i].progdia/11, 0,);
-    pop();
-  pop();
-    // This makes the gear slots put in the right place while being unrotated vvv
-  for (let j = 0; j < gearslist[i].slots.length; j++) {
-    gearslist[i].slots[j].pos = (j + gearslist[i].position) % 8;
-    gearslist[i].slots[j].w = gearslist[i].progdia / 5
-    gearslist[i].slots[j].h = gearslist[i].progdia*5.6 / 20
-    gearslist[i].slots[j].x = (gearslist[i].progdia / 2) * cos((gearslist[i].slots[j].pos * 45) + sin((frameCount/2.1 + 90)+(i*72))) + (gearslist[i].progx)
-    gearslist[i].slots[j].y = (gearslist[i].progdia / 2) * sin((gearslist[i].slots[j].pos * 45) + sin((frameCount/2.1 + 90)+(i*72))) + (gearslist[i].progy + (Hper * 0.5 * (sin((frameCount * 1.5)+(i*72)))))
-    
-    if (gearslist[i].slots[j].card === null) {
-    image(gearslist[i].slots[j].file, gearslist[i].slots[j].x, gearslist[i].slots[j].y, gearslist[i].slots[j].w, gearslist[i].slots[j].h);
-    }
-
-  }
+  rotateGear(i);
+  shiftAndDrawGear(i);
   }
     // Select player image
   chooseprofileimage();
@@ -146,9 +51,9 @@ function drawBG() {
   const BottomRed = color(31, 0, 0)
   const TopPurple = color(24, 0, 31)
   const TopDark = color(10, 10, 24)
-  const darkTweenFactor = (sin((((frameCount % 2000) / 1000)-1)*180) + 1) / 2;
+  const darkTweenFactor = (sin((((animFrame % 2000) / 1000)-1)*180) + 1) / 2;
   let c1 = lerpColor(TopDark, TopPurple, darkTweenFactor);
-  const lightTweenFactor = (sin((((frameCount % 1200) / 600)-1)*180) + 1) / 2;
+  const lightTweenFactor = (sin((((animFrame % 1200) / 600)-1)*180) + 1) / 2;
   let c2 = lerpColor(BottomGray, BottomRed, lightTweenFactor);
   const ctx = drawingContext;
 
@@ -197,27 +102,27 @@ function positionGear() {
 
   // This is the dia one.
   if (gearslist[i].progdia < (gearslist[i].dia - (1 * Wper))) {
-    gearslist[i].progdia += ((gearslist[i].dia - gearslist[i].progdia) / 10) + Wper / 2
+    gearslist[i].progdia = min(gearslist[i].progdia += (((gearslist[i].dia - gearslist[i].progdia) / 10) + Wper / 2) * animSpeed, gearslist[i].dia);
   } else if (gearslist[i].progdia > (gearslist[i].dia + (1 * Wper))) {
-    gearslist[i].progdia += ((gearslist[i].dia - gearslist[i].progdia) / 10) - Wper / 2
+    gearslist[i].progdia = max(gearslist[i].progdia += (((gearslist[i].dia - gearslist[i].progdia) / 10) - Wper / 2) * animSpeed, gearslist[i].dia);
   } else {
     gearslist[i].progdia = gearslist[i].dia
   }
 
   // This is the x one.
   if (gearslist[i].progx < (gearslist[i].x - (1 * Wper))) {
-    gearslist[i].progx += ((gearslist[i].x - gearslist[i].progx) / 10) + Wper / 2
+    gearslist[i].progx = min(gearslist[i].progx += (((gearslist[i].x - gearslist[i].progx) / 10) + Wper / 2) * animSpeed, gearslist[i].x);
   } else if (gearslist[i].progx > (gearslist[i].x + (1 * Wper))) {
-    gearslist[i].progx += ((gearslist[i].x - gearslist[i].progx) / 10) - Wper / 2
+    gearslist[i].progx = max(gearslist[i].progx += (((gearslist[i].x - gearslist[i].progx) / 10) - Wper / 2) * animSpeed, gearslist[i].x);
   } else {
     gearslist[i].progx = gearslist[i].x
   }
     
   // this is the y one.
   if (gearslist[i].progy < (gearslist[i].y - (1 * Hper))) {
-    gearslist[i].progy += ((gearslist[i].y - gearslist[i].progy) / 10) + Hper / 2
+    gearslist[i].progy = min(gearslist[i].progy += (((gearslist[i].y - gearslist[i].progy) / 10) + Hper / 2) * animSpeed, gearslist[i].y);
   } else if (gearslist[i].progy > (gearslist[i].y + (1 * Hper))) {
-    gearslist[i].progy += ((gearslist[i].y - gearslist[i].progy) / 10) - Hper / 2
+    gearslist[i].progy = max(gearslist[i].progy += (((gearslist[i].y - gearslist[i].progy) / 10) - Hper / 2) * animSpeed, gearslist[i].y);
   } else {
     gearslist[i].progy = gearslist[i].y
   }
