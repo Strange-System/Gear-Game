@@ -1,25 +1,4 @@
-// kelly TODO: Add a player box / health bar / status box
 
-    // I envision a small-ish box in the bottom left corner of the screen where
-    // an image of the player character can be shown. Down the line this will be
-    // used to make the image change based on the circumstances, but you just
-    // need to make a box that can have an image put in it down the line.
-    
-    // To the right side of this, create a healthbar object that measures health and max
-    // health, and creates a visual based on that. Ideally, stylize it a lil bit, but if
-    // all you can figure out is an "empty" rectangle with a "full" rectangle placed on top
-    // though, that's just fine.
-
-    // Above this, add a status box. This is a box where status effects (and symbols with them)
-    // down the line will be put there to show you. This is a box that should be able to support
-    // multiple lines of text. Make it so it stretches upward to support text if >1 status
-    // (aka >1 word/line of text) needs to be put in there, and if there's 0, just keep it at its
-    // minimum 1-status height.
-    // Basically, just make this object have a variable to measure # of statuses, and have it
-    // reestablish its height based on that.
-
-    // You can make these three things look fancier if you like! Any drawings or images
-    // added after the other stuff will be placed in front of them, you can use that :)
 
 function renderplayerUI(health, maxHealth, statuses, playerImage) {
         const propalscl = 9
@@ -66,7 +45,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
     // text on button
     fill("white")
-    textSize(14)
+    textSize(14/9.29 * Hper)
     textAlign(CENTER, CENTER)
     bettertext("End Turn", endTurn.X+endTurn.W/9, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
    pop()
@@ -77,7 +56,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         //background 
         fill(20,20,30,230); 
         stroke(150, 150, 170); 
-        strokeWeight(2);
+        strokeWeight(2/9.29 * Hper);
         rect(statusX, statusY - statusH, statusW, statusH, 8/propalscl * Wper);
 
         // status text
@@ -91,17 +70,47 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     bettertext("No Status Effects", statusX + 10/propalscl * Wper, statusY - statusH + 10/propalscl * Wper);
   } else {
     for (let i = 0; i < statuses.length; i++) {
-      bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
+      tbetertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
     }} 
  
  // player portrait box
   fill (0);
   stroke(180);
-  strokeWeight(2);
+  strokeWeight(2/9.29 * Hper);
   rect(margin, height - margin - portraitSize,
        portraitSize, portraitSize, 8/propalscl * Wper);
 
-
+  // player profile name
+  rect(margin, height - margin - portraitSize - (45/propalscl * Hper),
+       portraitSize, portraitSize/4, 8/propalscl * Wper);
+  push();
+  noStroke();
+  textAlign(CENTER, CENTER)
+  if (player.identity === "Tough") {
+    fill('#3d3d3d');
+    bettertext(toughName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else if (player.identity === "Wrath") {
+    fill('#ff0000');
+    bettertext(wrathName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else if (player.identity === "Reason") {
+    fill('#8400ff');
+    bettertext(reasonName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else if (player.identity === "Creative") {
+    fill('#074e00');
+    bettertext(creativeName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else if (player.identity === "Panic") {
+    fill('#ffee00');
+    bettertext(panicName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else if (player.identity === "Sorrow") {
+    fill('#1100ff');
+    stroke('#1100ff');
+    strokeWeight(2/9.29 * Hper);
+    bettertext(sorrowName, margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  } else {
+    fill('#ffffff');
+    bettertext("???", margin+portraitSize/9, height - margin - portraitSize - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+  }
+  pop();
 
 
   // Draw player image 

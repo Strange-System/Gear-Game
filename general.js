@@ -22,9 +22,10 @@ function draw() {
   push();
   noStroke();
   fill('white');
-  textSize(20);
+  textSize(20/9.29 * Hper);
   textAlign(LEFT, TOP);
   bettertext("FPS: " + round(frameRate()), 1*Wper, 1*Hper);
+  bettertext("HPER: " + Hper, 1*Wper, 3*Hper);
   pop();
 
   for (let i = 0; i < gearslist.length; i++) {
