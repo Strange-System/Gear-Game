@@ -7,6 +7,8 @@ if (player.heldcard !== false) {
 
 //Kai's Code for card placement and selection
 function mousePressed() {
+  if (checkEndTurnButton()) return;
+  if (Turn !== "player") return;
 
   if (player.heldcard === false) {
   // card was clicked?

@@ -2,11 +2,17 @@ let Turn = "player"
 let activeGear = 0
 
 function checkEndTurnButton(){
-    if (Turn === "player" && mouseX > endTurn.X && mouseX < endTurn.X + endTurn.W && mouseY > endTurn.Y && mouseY < endTurn.Y + endTurn.H){
-        if (mouseIsPressed){
+    if (Turn === "player" &&
+        mouseX > endTurn.X &&
+        mouseX < endTurn.X + endTurn.W &&
+        mouseY > endTurn.Y &&
+        mouseY < endTurn.Y + endTurn.H &&
+        player.heldcard === false){
             endPlayerTurn();
-        }
+            return true;
     }
+    
+    return false;
 }
 
  function endPlayerTurn(){
