@@ -24,8 +24,8 @@ function draw() {
   fill('white');
   textSize(20/9.29 * Hper);
   textAlign(LEFT, TOP);
-  bettertext("FPS: " + round(frameRate()), 1*Wper, 34*Hper);
-  bettertext("Height: " + round(Hper*100), 1*Wper, 37*Hper);
+  bettertext("FPS: " + round(frameRate()), 1*Wper, 35*Hper);
+  bettertext("Height: " + round(Hper*100), 1*Wper, 38*Hper);
   pop();
 
   for (let i = 0; i < gearslist.length; i++) {

@@ -289,8 +289,115 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
       mouseX < card.x + card.w/2 &&
       mouseY > card.y - card.h/2 &&
       mouseY < card.y + card.h/2 &&
-      card.zone === "hand") {
+      (card.zone === "hand" || card.zone === "play") &&
+      player.heldcard === false) {
         magnified = true;
+        const w = card.w;
+        const h = card.h;
+
+        const top = -h*2/5 + h*5/72 + w/24;
+        const bottom = h*11/24 - w/24;
+        const cellW = w*5/12;
+        const cellH = (bottom - top + .1)/3;
+
+        function mouseOverAbility(col, row) {
+        let centerX = card.x + (col === 0 ? -cellW/2 : cellW/2);
+        let centerY = card.y + top + cellH * (row + 0.5);
+
+        return (
+          abs(mouseX - centerX) <= (cellW - w/24)/2 &&
+          abs(mouseY - centerY) <= (cellH - w/24)/2
+          );
+        }
+        
+        if (card.Tough !== null && mouseOverAbility(0, 0)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#646668');
+          fill('#cccccc');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Tough), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else if (card.Wrath !== null && mouseOverAbility(1, 0)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#f90200');
+          fill('#ea9998');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Wrath), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else if (card.Reason !== null && mouseOverAbility(0, 1)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#9641ff');
+          fill('#b4a7d8');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Reason), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else if (card.Creative !== null && mouseOverAbility(1, 1)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#6ba751');
+          fill('#b5d7a7');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Creative), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else if (card.Panic !== null && mouseOverAbility(0, 2)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#f1c331');
+          fill('#ffe699');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Panic), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else if (card.Sorrow !== null && mouseOverAbility(1, 2)) {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#3d77da');
+          fill('#a5c2f5');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].Sorrow), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          pop();
+        } else {
+          push();
+          strokeWeight(magnifyLens.w/22)
+          stroke('#ffffff');
+          fill('#ffffff');
+          rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
+          noStroke();
+          fill('#000000');
+          bettertext(String(cards[i].title), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.6, magnifyLens.h*.6, true)
+          pop();
+
+          push();
+          strokeWeight(magnifyLens.w/30)
+          stroke('#e09200');
+          fill('#ffa318');
+          translate(magnifyLens.x+magnifyLens.w*1.75/2, magnifyLens.y+magnifyLens.h*0.25/2);
+          circle(0, 0, magnifyLens.w/3);
+          stroke('#000000');
+          fill('#ffffff');
+          if (String(cards[i].energy).length <= 1) {
+            bettertext(String(cards[i].energy), magnifyLens.w/36, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+          } else if (String(cards[i].energy).length <= 2) {
+            bettertext(String(cards[i].energy), magnifyLens.w/72, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+          } else {
+            bettertext(String(cards[i].energy), magnifyLens.w/108, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+          }
+          pop();
+        }
       }
     }
     if (magnified === false) {
