@@ -37,8 +37,9 @@ function draw() {
   // This turns the gears one at a time
   if (Turn === "gear") {
     let g = gearslist[activeGear]
-    // if there are no more gears to rotate, it goes back to the players turn, this will be switched to enemy later
+    // if there are no more gears to rotate, it checks power and all that jazz then it goes back to the players turn, this will be switched to enemy later
     if (g === undefined) {
+      addGear()
       Turn = "player"
     }
     // checks if the gear has done all its rotations and if its finished rotating, then moves on to the next gear
