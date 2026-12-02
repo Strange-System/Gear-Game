@@ -145,7 +145,7 @@ function drawcard(i) {
   let top = -h*2/5 + h*5/72 + w/24;
   let bottom = h*11/24 - w/24;
   let cellW = w*5/12;
-  let cellH = (bottom - top + .1)/3;
+  let cellH = (bottom - top + (.1/9.29 * Hper))/3;
 
   strokeWeight(cards[i].w/12)
 

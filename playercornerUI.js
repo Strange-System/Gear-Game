@@ -41,7 +41,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
       fill("grey")
     }
     stroke(150,150,170)
-    strokeWeight(2)
+    strokeWeight(2/9.29 * Hper)
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
     // text on button
     fill("white")
@@ -63,7 +63,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         noStroke();
         fill(255);
 
-  textSize(14);
+  textSize(14/9.29 * Hper);
   textAlign(LEFT, TOP);
 
   if (statuses.length === 0) {
@@ -160,7 +160,7 @@ fill(70, 25, 25);
 
   // Health numbers
   fill(255);
-  textSize(14);
+  textSize(14/9.29 * Hper);
   textAlign(LEFT, BOTTOM);
   bettertext("Health: " + health + " / " + maxHealth,
        healthX, healthY - 5/propalscl * Wper);
@@ -298,7 +298,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
         const top = -h*2/5 + h*5/72 + w/24;
         const bottom = h*11/24 - w/24;
         const cellW = w*5/12;
-        const cellH = (bottom - top + .1)/3;
+        const cellH = (bottom - top + (.1/9.29 * Hper))/3;
 
         function mouseOverAbility(col, row) {
         let centerX = card.x + (col === 0 ? -cellW/2 : cellW/2);
