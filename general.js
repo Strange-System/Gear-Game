@@ -38,6 +38,8 @@ function draw() {
   renderplayerUI(player.health, player.maxHealth, player.statuses, player.image);
   rendercards();
 
+  //render enemy UI
+  renderEnemyUI(enemy.health, enemy.maxHealth, enemy.statuses);
 
 
   drawCursor();

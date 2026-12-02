@@ -56,6 +56,14 @@ const player = {
   heldcard: false,
   identity: "Reason",
   broken: false
+}
+const enemy = {
+  health: 100,
+  maxHealth: 100,
+  statuses: [],
+  image: null,
+
+
 };
 
 const endTurn = {
