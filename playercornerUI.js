@@ -63,7 +63,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         noStroke();
         fill(255);
 
-  textSize(14/9.29 * Hper);
+  textSize(28/9.29 * Hper);
   textAlign(LEFT, TOP);
 
   if (statuses.length === 0) {
@@ -160,7 +160,7 @@ fill(70, 25, 25);
 
   // Health numbers
   fill(255);
-  textSize(14/9.29 * Hper);
+  textSize(28/9.29 * Hper);
   textAlign(LEFT, BOTTOM);
   bettertext("Health: " + health + " / " + maxHealth,
        healthX, healthY - 5/propalscl * Wper);
