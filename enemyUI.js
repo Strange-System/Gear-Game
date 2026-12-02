@@ -1,3 +1,5 @@
+
+
 function renderEnemyUI(health, maxHealth, statuses) {
         const propalscl = 9
         // proportional scale. Was used to fix when the initial measurements weren't made in terms of Wper and Hper
@@ -70,28 +72,28 @@ function renderEnemyUI(health, maxHealth, statuses) {
   pop();
 
 
-//   // Draw enemy image 
-//   if (enemyImage !== null) {
-//     push();
-//     imageMode(CORNER);
-//     image(enemyImage, round(margin + 4/propalscl * Wper), round(170/propalscl * Hper + 4/propalscl * Wper),
-//           round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
-//     pop();
-//   }
-//   if (enemy.imageoverlay !== null) {
-//     push();
-//     imageMode(CORNER);
-//     image(enemy.imageoverlay, round(margin + 4/propalscl * Wper), round(170/propalscl * Hper + 4/propalscl * Wper),
-//           round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
-//     pop();
-//   }
-//   if (enemy.imageoverlaytwo !== null) {
-//     push();
-//     imageMode(CORNER);
-//     image(enemy.imageoverlaytwo, round(margin + 4/propalscl * Wper), round(170/propalscl * Hper + 4/propalscl * Wper),
-//           round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
-//     pop();
-//   }
+  // // Draw enemy image 
+  // if (enemy.Image !== null) {
+  //   push();
+  //   imageMode(CORNER);
+  //   image(enemy.Image, round(portx + 4/propalscl * Wper), round(porty + 4/propalscl * Wper),
+  //         round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
+  //   pop();
+  // }
+  // if (enemy.imageoverlay !== null) {
+  //   push();
+  //   imageMode(CORNER);
+  //   image(enemy.imageoverlay, round(portx + 4/propalscl * Wper), round(porty + 4/propalscl * Wper),
+  //         round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
+  //   pop();
+  // }
+  // if (enemy.imageoverlaytwo !== null) {
+  //   push();
+  //   imageMode(CORNER);
+  //   image(enemy.imageoverlaytwo, round(portx + 4/propalscl * Wper), round(porty + 4/propalscl * Wper),
+  //         round(portraitSize - 8/propalscl * Wper), round(portraitSize - 8/propalscl * Wper));
+  //   pop();
+  // }
 // health bar
 
 //empty 

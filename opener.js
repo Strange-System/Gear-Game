@@ -59,10 +59,11 @@ const player = {
 }
 const enemy = {
   health: 100,
-  maxHealth: 800,
+  maxHealth: 200,
   statuses: [],
   image: null,
-
+  imageoverlay: null,
+  imageoverlaytwo: null
 
 };
 
