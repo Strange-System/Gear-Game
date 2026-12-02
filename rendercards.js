@@ -96,7 +96,7 @@ function rendercards() {
       textAlign(CENTER, CENTER);
       textSize(cards[i].w * 0.15);
       //with bettertext, even if text is aligned to right, the box is aligned to center, since rectMODE is still center
-      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
+      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/10, true);
       pop();
     }
   }
@@ -260,7 +260,7 @@ function drawcard(i) {
     noStroke();
     textAlign(CENTER, CENTER);
     textSize(cards[i].w * 0.15);
-    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/9, true);
+    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/10, true);
     pop();
 
   push();
