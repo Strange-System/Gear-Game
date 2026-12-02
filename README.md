@@ -172,3 +172,20 @@ grab the card and then follow your mouse without it being pressed. Then, to plac
 you just press “p” anywhere relatively close to the slot, and it automatically drops in the slot.
 I also ran into similar problems as Kelly with committing my code, but Zoy helped me figure it
 out. 
+
+
+### Project 3
+
+## Ethan:
+I asked to join Zoy because I thought his game sounded really interesting and I wanted to see where It was going.
+It looked super complicated and intimitading at first and I was scared I was going to mess everything up. Especially since
+I wasnt great at using GitHub last group project. But Zoy explained most of it to me and how the game worked in detail which made 
+me feel more comfortable writing and editing the code. It was easy to get started since we had a to-do list set out for us.
+We were aiming to make the game realtively playable by the deadline, we didnt hit that goat but we got pretty close. Zoy worked
+on the game a ton over break, and I was busy for almost the entire break so he got a lot done on getting cards and all the different
+player images and fonts. I felt like I was being a bad partner for not working on it over break so I decided to lock in when I got back.
+The first thing I added to the game was an end turn button which was pretty simple since I could use the already written code for the other UI
+and change it to work for the button. Once I had the button UI done I worked on its functionality. I made It so It would turn grey when clicked
+and couldnt be clicked again until it was your turn again. I did that by adding a turn system into the game so it starts as the players turn
+until the button is clicked then goes to a gear turn where the gears rotate based on their rotation power. After the gear turn they gain power
+and that stacks to 100 and once it goes over 100 a new gear is created with a cap at 4 gears. This was scary to code becasue I was editing already existing code so I was nervous I was going to break everything, but It all worked out after a bunch of attempts. I then worked on the enemy UI which was essentialy taking the player UI and rearranging all of it and moving it to the top right corner of the screen. This took a while since there is a ton of math and variables in the playerUI code that I had to figure out and edit. After I got it looking good, I made the status bar grow down and the health bar grow to the right. Overall it was fun to work on and I had no problems with gitHub this time.
