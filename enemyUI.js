@@ -2,22 +2,23 @@ function renderEnemyUI(health, maxHealth, statuses) {
         const propalscl = 9
         // proportional scale. Was used to fix when the initial measurements weren't made in terms of Wper and Hper
 
-        let margin= width - 312/propalscl * Wper; 
+        let margin= 20/propalscl * Wper; 
 
         let portraitSize= 90/propalscl * Wper; 
 
-        
+        let healthScale = constrain(sqrt(maxHealth /100), 1, 2.5)
+
 
         // health bar 
-        let healthX= margin  
-        let healthY= 80/propalscl * Hper + (30/propalscl * Hper); 
-        let healthW= 190/propalscl * Wper * (maxHealth /100); 
+        let healthX= (width - margin - portraitSize) - (12/propalscl * Wper) - (190/propalscl * Wper * healthScale); 
+        let healthY= 30/propalscl * Hper + (30/propalscl * Hper); 
+        let healthW= 190/propalscl * Wper * healthScale; 
         let healthH= 25/propalscl * Wper; 
 
         //status box
-        let statusX= margin
+        let statusX= (width - margin - portraitSize)- (12/propalscl * Wper) - (190/propalscl * Wper)
         let statusY= healthY + healthH + (10/propalscl * Hper); 
-        let statusW= 190/propalscl * Wper; 
+        let statusW= 190/propalscl * Wper
         let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
 
       
@@ -49,22 +50,22 @@ function renderEnemyUI(health, maxHealth, statuses) {
   fill (0);
   stroke(180);
   strokeWeight(2/9.29 * Hper);
-  const portx = margin + (202/propalscl * Wper)
-  const porty = 80/propalscl * Hper
+  const portx = width - margin - portraitSize
+  const porty = 30/propalscl * Hper
   const portw = portraitSize
   const porth = portraitSize
   rect(portx, porty,
        portw, porth, 8/propalscl * Wper);
 
   // enemy profile name
-  rect(portx, 80/propalscl * Hper - (45/propalscl * Hper),
+  rect(portx, porty + portraitSize + (12/propalscl * Hper),
        portraitSize, portraitSize/4, 8/propalscl * Wper);
   push();
   noStroke();
   textAlign(CENTER, CENTER)
   
     fill('#3d3d3d');
-    bettertext("enemy", portx + portraitSize/9, 80/propalscl * Hper - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+    bettertext("enemy", portx + portraitSize/9, porty + portraitSize + (12/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
   
   pop();
 
