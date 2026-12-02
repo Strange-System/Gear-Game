@@ -9,14 +9,14 @@ function renderEnemyUI(health, maxHealth, statuses) {
         
 
         // health bar 
-        let healthX= margin +portraitSize + (12/propalscl * Wper); 
-        let healthY= 170/propalscl * Hper + (115/propalscl * Hper); 
-        let healthW= 190/propalscl * Wper; 
+        let healthX= margin  
+        let healthY= 80/propalscl * Hper + (30/propalscl * Hper); 
+        let healthW= 190/propalscl * Wper * (maxHealth /100); 
         let healthH= 25/propalscl * Wper; 
 
         //status box
-        let statusX= margin +portraitSize + (12/propalscl * Wper);
-        let statusY= 170/propalscl * Hper + (65/propalscl * Hper); 
+        let statusX= margin
+        let statusY= healthY + healthH + (10/propalscl * Hper); 
         let statusW= 190/propalscl * Wper; 
         let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
 
@@ -29,7 +29,7 @@ function renderEnemyUI(health, maxHealth, statuses) {
         fill(20,20,30,230); 
         stroke(150, 150, 170); 
         strokeWeight(2/9.29 * Hper);
-        rect(statusX, statusY - statusH, statusW, statusH, 8/propalscl * Wper);
+        rect(statusX, statusY , statusW, statusH, 8/propalscl * Wper);
 
         // status text
         noStroke();
@@ -39,32 +39,32 @@ function renderEnemyUI(health, maxHealth, statuses) {
   textAlign(LEFT, TOP);
 
   if (statuses.length === 0) {
-    bettertext("No Status Effects", statusX + 10/propalscl * Wper, statusY - statusH + 10/propalscl * Wper);
+    bettertext("No Status Effects", statusX + 10/propalscl * Wper, statusY  + 10/propalscl * Wper);
   } else {
     for (let i = 0; i < statuses.length; i++) {
-      bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
+      bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY + 8/propalscl * Wper + (i * 24/propalscl * Wper));
     }} 
  
  // player portrait box
   fill (0);
   stroke(180);
   strokeWeight(2/9.29 * Hper);
-  const portx = margin
-  const porty = 170/propalscl * Hper
+  const portx = margin + (202/propalscl * Wper)
+  const porty = 80/propalscl * Hper
   const portw = portraitSize
   const porth = portraitSize
   rect(portx, porty,
        portw, porth, 8/propalscl * Wper);
 
   // enemy profile name
-  rect(margin, 170/propalscl * Hper - (45/propalscl * Hper),
+  rect(portx, 80/propalscl * Hper - (45/propalscl * Hper),
        portraitSize, portraitSize/4, 8/propalscl * Wper);
   push();
   noStroke();
   textAlign(CENTER, CENTER)
   
     fill('#3d3d3d');
-    bettertext("enemy", margin+portraitSize/9, 170/propalscl * Hper - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+    bettertext("enemy", portx + portraitSize/9, 80/propalscl * Hper - (45/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
   
   pop();
 

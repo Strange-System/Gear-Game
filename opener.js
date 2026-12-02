@@ -59,7 +59,7 @@ const player = {
 }
 const enemy = {
   health: 100,
-  maxHealth: 100,
+  maxHealth: 200,
   statuses: [],
   image: null,
 
