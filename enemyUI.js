@@ -67,7 +67,7 @@ function renderEnemyUI(health, maxHealth, statuses) {
   textAlign(CENTER, CENTER)
   
     fill('#3d3d3d');
-    bettertext("enemy", portx + portraitSize/9, porty + portraitSize + (12/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
+    bettertext("assailant", portx + portraitSize/9, porty + portraitSize + (12/propalscl * Hper) + portraitSize/8, portraitSize*.8, portraitSize/4*.8, true)
   
   pop();
 
