@@ -174,9 +174,58 @@ I also ran into similar problems as Kelly with committing my code, but Zoy helpe
 out. 
 
 
-### Project 3
+## Project 3
 
-## Ethan:
+### Zoy:
+I at first had intended on doing the last project solo. I figured after the previous project,
+and considering the previous group had gone their separate ways, it was reasonable to assume
+nobody else would be bold or brave enough to take on this code. I was delighted to find that
+Ethan came to me. I of course, readily took him on, and guided him through the code. I decided
+that our goal would be to make for a functional combat system by the project's end time. We...
+didn't quite do it in time. But we got damn close.
+
+I was amazed to find how helpful Ethan was. I expected him to really need my help and guidance
+through every last part of it, as this code is not only extraordinarily complex, but also, I was
+the one creating it, with some groupmates, sure, but I was the only one to see this from its
+origin, and see the vision of what it should be. And understanding someone else's code is really,
+really tough.
+
+I performed a lot of tasks myself, of course. I created the profile system, and worked out how to
+use a json to automate a script to load every image for an animation without a colossal amount of
+individual lines of code. I created a bettertext system to work for various fonts. I then
+discovered that the project was struggling even on my home PC in terms of framerate, so I knew it
+needed optimization. I've never done code optimization before, so it was rather new for me, but
+I managed to optimize the bettertext code through an elaborate cache system (that I hope works
+as I had intended it to...) only to discover that was not the problem. As it turned out, the
+problem was the background gradient system. And so I worked to make it into a singular gradient
+rectangle instead of many. And it worked! It worked SO well, I realized I hadn't seen the game
+running at full speed since the very first time I introduced the background code, which was... at
+the very beginning.
+
+I learned that every animation in the game was, as it turned out, blisteringly fast. So I worked
+to fix it. And while I was at it, I set it to work in deltatime. In order to make it work, I had
+to completely redesign the gear rotation system, as it was formerly based on collective small
+movements over a number of frames, but now, it works based on its position, so it moves
+exponentially regardless of frame speed. Now, regardless of framerate, ALL animations in the
+game will run at the same speed. To show it off, we have a temporary develeoper shortcut to drop
+framerate, and a display for the framerate.
+
+I also worked on the magnify function, the card functionality and display, and the way you can't
+play cards if the requirements aren't right (energy costs, slot requirements, must be your turn).
+
+I gave Ethan a rather small task at first, as I expected him to struggle, but I was shocked by
+how above and beyond he went. He made the end turn button, made it fully functional, made the turn
+measured, made the gears work one by one at the end of each turn, and made the enemy's interface.
+
+What we didn't manage to do in time, was create a deck of cards you draw from, create the
+abilities for the cards, and create enemy behavior patterns. I believe I know exactly HOW I would
+do each of those things, but the truth is coding takes time and we just didn't have enough of it.
+I will continue to work on this project, presumably without the assistance of any past groupmates,
+unless they really do feel passionate about the project, but I wouldn't expect them to.
+
+This game still has a long, long, long way to go.
+
+### Ethan:
 I asked to join Zoy because I thought his game sounded really interesting and I wanted to see where It was going.
 It looked super complicated and intimitading at first and I was scared I was going to mess everything up. Especially since
 I wasnt great at using GitHub last group project. But Zoy explained most of it to me and how the game worked in detail which made 
