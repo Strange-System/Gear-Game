@@ -246,12 +246,14 @@ function drawcard(i) {
   circle(0, 0, cards[i].w/3);
   stroke('#000000');
   fill('#ffffff');
+  const FTEO = 0.6;
+  // Find the energy offset
   if (String(cards[i].energy).length <= 1) {
-    bettertext(String(cards[i].energy), cards[i].w/36, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/36, 0, cards[i].w/6, cards[i].w/6, true)
   } else if (String(cards[i].energy).length <= 2) {
-    bettertext(String(cards[i].energy), cards[i].w/72, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/72, 0, cards[i].w/6, cards[i].w/6, true)
   } else {
-    bettertext(String(cards[i].energy), cards[i].w/108, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/108, 0, cards[i].w/6, cards[i].w/6, true)
   }
   pop();
 

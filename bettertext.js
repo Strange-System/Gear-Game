@@ -16,8 +16,8 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
         xoff = refWconst*txts*-1/200;
     }
     if (player.identity === "Sorrow") {
-        xoff = refWconst*txts*-1/200;
-        yoff = refWconst*txts*-1/400;
+        xoff = refWconst*txts*-0.5/200;
+        yoff = refWconst*txts*-0.5/400;
     }
     if (player.identity === "Creative") {
         xoff = refWconst*txts*-1/200;

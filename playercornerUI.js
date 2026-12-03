@@ -389,12 +389,14 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           circle(0, 0, magnifyLens.w/3);
           stroke('#000000');
           fill('#ffffff');
+          const FTMEO = 0.6
+          //find the magnify energy offset
           if (String(cards[i].energy).length <= 1) {
-            bettertext(String(cards[i].energy), magnifyLens.w/36, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/36, 0, magnifyLens.w/6, magnifyLens.w/6, true)
           } else if (String(cards[i].energy).length <= 2) {
-            bettertext(String(cards[i].energy), magnifyLens.w/72, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/72, 0, magnifyLens.w/6, magnifyLens.w/6, true)
           } else {
-            bettertext(String(cards[i].energy), magnifyLens.w/108, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/108, 0, magnifyLens.w/6, magnifyLens.w/6, true)
           }
           pop();
         }
