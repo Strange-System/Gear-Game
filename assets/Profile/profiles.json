@@ -4,5 +4,5 @@
   "Wrath": ["Fear", "Neutral", "Manic"],
   "Sorrow": [],
   "Reason": ["Fear", "Neutral", "Manic"],
-  "Creative": []
+  "Creative": ["Fear", "Neutral"]
 }
