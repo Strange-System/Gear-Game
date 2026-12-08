@@ -192,6 +192,7 @@ async function setup() {
   selectSound = await loadSound("./assets/Sounds/CardSelect.mp3");
 
   await loadProfiles();
+  await loadObjectsByProfile();
 }
 
 
@@ -215,6 +216,32 @@ async function setup() {
                 try {
                     const img = await loadImage(path);
                     profiles[profileName][stateName].push(img);
+                    imageNumber++;
+                } catch (error) {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+  async function loadObjectsByProfile() {
+    const structure = await loadJSON("./assets/Objects/objects.json");
+
+    for (const profileName of Object.keys(structure)) {
+        profiles[profileName] = {};
+
+        for (const objectName of structure[profileName]) {
+            profiles[profileName][objectName] = [];
+
+            let imageNumber = 1;
+
+            while (true) {
+                const path = `./assets/Objects/${profileName}/${objectName}/${profileName}${objectName}${imageNumber}.png`;
+
+                try {
+                    const img = await loadImage(path);
+                    profiles[profileName][objectName].push(img);
                     imageNumber++;
                 } catch (error) {
                     break;

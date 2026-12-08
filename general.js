@@ -27,6 +27,8 @@ function draw() {
   bettertext("FPS: " + round(frameRate()), 1*Wper, 35*Hper);
   pop();
 
+  updateImages(["Gear"]);
+
   for (let i = 0; i < gearslist.length; i++) {
   gearslist[i].personalfc++
   rotateGear(i);
