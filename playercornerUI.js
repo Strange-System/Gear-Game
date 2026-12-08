@@ -189,21 +189,21 @@ let onepercent = floor(random(1,101))
     gowild = true;
   }
 
-  if (player.statuses.includes("fear") && profiles[p]?.Fear?.length > 1) {
+  if (player.statuses.includes("fear") && profiles[p]?.Fear?.length > 0) {
         if (millis() - latestprofanim >= 200/pas) {
           let frames = profiles[p].Fear;
           let current = frames.indexOf(player.image);
 
           player.image = frames[(current + 1) % frames.length];
         }
-  } else if (player.statuses.includes("manic") && profiles[p]?.Manic?.length > 1) {
+  } else if (player.statuses.includes("manic") && profiles[p]?.Manic?.length > 0) {
         if (millis() - latestprofanim >= 200/pas) {
           let frames = profiles[p].Manic;
           let current = frames.indexOf(player.image);
 
           player.image = frames[(current + 1) % frames.length];
         } 
-  } else if (profiles[p]?.Neutral?.length > 1) {
+  } else if (profiles[p]?.Neutral?.length > 0) {
         if (millis() - latestprofanim >= 200/pas) {
           let frames = profiles[p].Neutral;
           let current = frames.indexOf(player.image);
@@ -216,7 +216,7 @@ let onepercent = floor(random(1,101))
 
   if (player.broken === true) {
     if (player.statuses.includes("fear")) {
-      if (profiles[p]?.BrokenFear?.length > 1) {
+      if (profiles[p]?.BrokenFear?.length > 0) {
         if (millis() - latestprofanim >= 200/pas) {
           let frames = profiles[p].BrokenFear;
           let current = frames.indexOf(player.imageoverlaytwo);
@@ -226,7 +226,7 @@ let onepercent = floor(random(1,101))
       }
     }
 
-    if (profiles[p]?.Broken?.length > 1) {
+    if (profiles[p]?.Broken?.length > 0) {
       if (millis() - latestprofanim >= 200/pas) {
         let frames = profiles[p].Broken;
         let current = frames.indexOf(player.imageoverlay);
@@ -406,7 +406,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
     image(magnifyLens.empty, magnifyLens.x, magnifyLens.y, magnifyLens.w, magnifyLens.h)
     fill(white);
     noStroke();
-    bettertext("Nothing to magnify", magnifyLens.x + magnifyLens.w/2, magnifyLens.y + magnifyLens.h/2, magnifyLens.w*0.7, magnifyLens.h*0.7, true)
+    bettertext("Nothing to magnify", magnifyLens.x + magnifyLens.w/1.95, magnifyLens.y + magnifyLens.h/2.05, magnifyLens.w*0.7, magnifyLens.h*0.7, true)
     }
   }
   pop();

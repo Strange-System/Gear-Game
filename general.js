@@ -19,23 +19,19 @@ function draw() {
   statCheckGear();
   calculateCards();
 
-  push();
-  noStroke();
-  fill('white');
-  textSize(20/9.29 * Hper);
-  textAlign(LEFT, TOP);
-  bettertext("FPS: " + round(frameRate()), 1*Wper, 35*Hper);
-  pop();
 
+  // Update All identity-dependent images first...
+  chooseprofileimage();
   updateImages(["Gear"]);
 
+  // And only then do you start drawing
   for (let i = 0; i < gearslist.length; i++) {
   gearslist[i].personalfc++
   rotateGear(i);
   shiftAndDrawGear(i);
   }
-    // Select player image
-  chooseprofileimage();
+    
+
   renderplayerUI(player.health, player.maxHealth, player.statuses, player.image);
   rendercards();
 
@@ -49,25 +45,41 @@ function draw() {
 function drawBG() {
   // This was dropping the frames, as it turns out. Time to optimize!
   // This is the newly optimized version vvv
-  push()
-  noStroke()
-  const BottomGray = color(11, 11, 11)
-  const BottomRed = color(31, 0, 0)
-  const TopPurple = color(24, 0, 31)
-  const TopDark = color(10, 10, 24)
-  const darkTweenFactor = (sin((((animFrame % 2000) / 1000)-1)*180) + 1) / 2;
-  let c1 = lerpColor(TopDark, TopPurple, darkTweenFactor);
-  const lightTweenFactor = (sin((((animFrame % 1200) / 600)-1)*180) + 1) / 2;
-  let c2 = lerpColor(BottomGray, BottomRed, lightTweenFactor);
-  const ctx = drawingContext;
+  push();
 
-  const gradient = ctx.createLinearGradient(0, 0, 0, height);
-  gradient.addColorStop(0, c1.toString());
-  gradient.addColorStop(1, c2.toString());
+  let p = player.identity;
 
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, width, height);
-  pop();  
+  if (p === "Tough") {
+    push();
+    fill(0);
+    noStroke();
+    rectMode(CORNER);
+    rect(0, 0, width, height);
+    pop();
+  } else {
+
+    push()
+    noStroke()
+    const BottomGray = color(11, 11, 11)
+    const BottomRed = color(31, 0, 0)
+    const TopPurple = color(24, 0, 31)
+    const TopDark = color(10, 10, 24)
+    const darkTweenFactor = (sin((((animFrame % 2000) / 1000)-1)*180) + 1) / 2;
+    let c1 = lerpColor(TopDark, TopPurple, darkTweenFactor);
+    const lightTweenFactor = (sin((((animFrame % 1200) / 600)-1)*180) + 1) / 2;
+    let c2 = lerpColor(BottomGray, BottomRed, lightTweenFactor);
+    const ctx = drawingContext;
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, c1.toString());
+    gradient.addColorStop(1, c2.toString());
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+    pop();  
+  }
+
+  pop();
 }
 
 function gearsMakeSound() {

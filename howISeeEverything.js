@@ -8,16 +8,16 @@ function updateImages(list) {
 
 let p = player.identity;
 
-    if (list.includes("Gear") && objects[p]?.Gear?.length > 1) {
-        if (millis() - latestObjAnim >= 200/oas) {
+    if (list.includes("Gear") && objects[p]?.Gear?.length > 0) {
+        if (identitychange || millis() - latestObjAnim >= 200/oas) {
           let frames = objects[p].Gear;
             for (let i = 0; i < gearslist.length; i++) {
                 let current = frames.indexOf(gearslist[i].file);
                 gearslist[i].file = frames[(current + 1) % frames.length];
             }
         }
-  } else if (list.includes("Gear") && !(objects[p]?.Gear?.length > 1)) {
-        if (millis() - latestObjAnim >= 200/oas) {
+  } else if (list.includes("Gear")) {
+        if (identitychange || millis() - latestObjAnim >= 200/oas) {
             for (let i = 0; i < gearslist.length; i++) {
                 gearslist[i].file = GEARDEFAULTIMAGE;
             }
