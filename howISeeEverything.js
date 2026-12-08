@@ -3,59 +3,25 @@ let oas = 1;
 
 let latestObjAnim = 0;
 
-// make sure this runs BEFORE profile updates
+// make sure this runs BEFORE profile updates vvv
 function updateImages(list) {
 
 let p = player.identity;
 
-  if (list.includes("Gear") && profiles[p]?.Gear?.length > 1) {
+    if (list.includes("Gear") && objects[p]?.Gear?.length > 1) {
         if (millis() - latestObjAnim >= 200/oas) {
-          let frames = profiles[p].Fear;
-          let current = frames.indexOf(player.image);
-
-          player.image = frames[(current + 1) % frames.length];
+          let frames = objects[p].Gear;
+            for (let i = 0; i < gearslist.length; i++) {
+                let current = frames.indexOf(gearslist[i].file);
+                gearslist[i].file = frames[(current + 1) % frames.length];
+            }
         }
-  } else if (player.statuses.includes("manic") && profiles[p]?.Manic?.length > 1) {
+  } else if (list.includes("Gear") && !(objects[p]?.Gear?.length > 1)) {
         if (millis() - latestObjAnim >= 200/oas) {
-          let frames = profiles[p].Manic;
-          let current = frames.indexOf(player.image);
-
-          player.image = frames[(current + 1) % frames.length];
+            for (let i = 0; i < gearslist.length; i++) {
+                gearslist[i].file = GEARDEFAULTIMAGE;
+            }
         } 
-  } else if (profiles[p]?.Neutral?.length > 1) {
-        if (millis() - latestObjAnim >= 200/oas) {
-          let frames = profiles[p].Neutral;
-          let current = frames.indexOf(player.image);
-
-          player.image = frames[(current + 1) % frames.length];
-        } 
-  } else {
-      player.image = profileerrorimg;
-  }
-
-  if (player.broken === true) {
-    if (player.statuses.includes("fear")) {
-      if (profiles[p]?.BrokenFear?.length > 1) {
-        if (millis() - latestObjAnim >= 200/oas) {
-          let frames = profiles[p].BrokenFear;
-          let current = frames.indexOf(player.imageoverlaytwo);
-
-          player.imageoverlaytwo = frames[(current + 1) % frames.length];
-        }  
-      }
-    }
-
-    if (profiles[p]?.Broken?.length > 1) {
-      if (millis() - latestObjAnim >= 200/oas) {
-        let frames = profiles[p].Broken;
-        let current = frames.indexOf(player.imageoverlay);
-        player.imageoverlay = frames[(current + 1) % frames.length];
-      }  
-    }
-    
-  } else {
-    player.imageoverlay = null;
-    player.imageoverlaytwo = null;
   }
 
 }

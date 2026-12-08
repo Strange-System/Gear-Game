@@ -4,7 +4,7 @@ function initGear() {
 
 function makeGear() {
   const gear = {
-    file: GEARIMAGE,
+    file: GEARDEFAULTIMAGE,
     // Down the line I intend on making this image able to change. Right now, it doesn't.
     dia: 0,
     // diameter

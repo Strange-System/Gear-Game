@@ -8,7 +8,7 @@ let gsnd123;
 //"gearsound123", this allows the gear sounds to be played randomly
 // and without repetition. The 123 is because those are the only
 // values it could be at first. Though that might change.
-let GEARIMAGE;
+let GEARDEFAULTIMAGE;
 // This is the gear image
 let EMPTYSLOT;
 // This is the picture of a bubble of an empty slot
@@ -132,7 +132,7 @@ async function setup() {
   Hper = height / 100;
   white = color(255, 255, 255)
   red = color(255, 0, 0)
-  GEARIMAGE = await loadImage("./assets/Gear.png");
+  GEARDEFAULTIMAGE = await loadImage("./assets/Gear.png");
   Fnt.Tough = await loadFont("./assets/Fonts/InstrumentSerif-Regular.ttf");
   Fnt.Wrath = await loadFont("./assets/Fonts/Caveat/Caveat-Bold.ttf");
   Fnt.Reason = await loadFont("./assets/Fonts/Tiny5Duo/Tiny5Duo-Bold.ttf");
