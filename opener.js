@@ -75,6 +75,7 @@ const endTurn = {
 }
 
 let profiles = {};
+let objects = {};
 
 let pas = 1;
 // profile animation speed. 1 Is normal, 2 is 2x as fast, 0.5 is 50% speed
@@ -187,12 +188,12 @@ async function setup() {
   cards.push(new Card("Also a test", 10, null, null, null, "Creative Ability", "Panic Ability", "Sorrow Ability", [1,1,0,0,0,0,0,1], 70 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("But oh dear, what happens if you put a lot of text in?", 15, "Tough Ability", null, null, null, null, "Different Sorrow Ability", [1,1,1,0,0,0,0,1], 80 * Wper, 90 * Hper, 7 * Wper));
 
-  loop();
-
   selectSound = await loadSound("./assets/Sounds/CardSelect.mp3");
 
   await loadProfiles();
   await loadObjectsByProfile();
+
+  loop();
 }
 
 
@@ -229,10 +230,10 @@ async function setup() {
     const structure = await loadJSON("./assets/Objects/objects.json");
 
     for (const profileName of Object.keys(structure)) {
-        profiles[profileName] = {};
+        objects[profileName] = {};
 
         for (const objectName of structure[profileName]) {
-            profiles[profileName][objectName] = [];
+            objects[profileName][objectName] = [];
 
             let imageNumber = 1;
 
@@ -241,7 +242,7 @@ async function setup() {
 
                 try {
                     const img = await loadImage(path);
-                    profiles[profileName][objectName].push(img);
+                    objects[profileName][objectName].push(img);
                     imageNumber++;
                 } catch (error) {
                     break;

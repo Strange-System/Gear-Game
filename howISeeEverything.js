@@ -24,4 +24,8 @@ let p = player.identity;
         } 
   }
 
+  if (millis() - latestObjAnim >= 200/oas) {
+    latestObjAnim = millis();
+}
+
 }
