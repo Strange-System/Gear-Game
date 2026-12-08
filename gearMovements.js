@@ -42,6 +42,8 @@ function rotateGear(i) {
 }
 
 function shiftAndDrawGear(i) {
+
+  let p = player.identity;
     // This stuff here is for passive movement vvv
     push();
     translate(gearslist[i].progx, gearslist[i].progy + (Hper * 0.5 * (sin((animFrame * 1.5)+(i*72)))));
@@ -49,16 +51,29 @@ function shiftAndDrawGear(i) {
     rotate((gearslist[i].position * 45) + sin((animFrame/2.1 + 90)+(i*72)));
     // Then this next line vvv places the image with those pieces.
   image(gearslist[i].file, 0, 0, gearslist[i].progdia, gearslist[i].progdia);
+    // This does extra things, like the center display vvv
   pop ();
     push();
     noStroke();
     fill(0);
-    circle(0, 0, gearslist[i].progdia/3);
+    if (p === "Tough") {
+      circle(0, 0, gearslist[i].progdia/2.5);
+    } else {
+      circle(0, 0, gearslist[i].progdia/3);
+    }
     stroke(255);
     noFill();
     strokeWeight(gearslist[i].progdia/100);
-    line(0, -gearslist[i].progdia/6, 0, gearslist[i].progdia/6);
-    line(0, 0, -gearslist[i].progdia/6, 0);
+    if (p === "Tough") {
+      push();
+      strokeWeight(gearslist[i].progdia/200);
+      line(0, -gearslist[i].progdia/5, 0, gearslist[i].progdia/5);
+      line(0, 0, -gearslist[i].progdia/5, 0);
+      pop();
+    } else {
+      line(0, -gearslist[i].progdia/6, 0, gearslist[i].progdia/6);
+      line(0, 0, -gearslist[i].progdia/6, 0);
+    }
     textAlign(CENTER, CENTER);
     textSize(gearslist[i].progdia/15);
     noStroke();
