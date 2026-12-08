@@ -2,7 +2,7 @@
   "Tough": ["Fear", "Neutral", "Broken", "BrokenFear"],
   "Panic": ["Fear", "Neutral", "Broken", "Manic"],
   "Wrath": ["Fear", "Neutral", "Manic"],
-  "Sorrow": [],
+  "Sorrow": ["Neutral"],
   "Reason": ["Fear", "Neutral", "Manic"],
   "Creative": ["Fear", "Neutral"]
 }
