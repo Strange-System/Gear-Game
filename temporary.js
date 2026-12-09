@@ -69,6 +69,12 @@ if (key === '3' && keyIsDown(ALT)) {
 if (key === '4' && keyIsDown(ALT)) {
   frameRate(10); // 10 FPS
 }
+
+if (key === 'b') {
+  for (let slot of gearslist[0].slots) {
+    slot.broke = random() < 0.5;
+  }
+}
 }
 
 

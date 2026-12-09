@@ -50,7 +50,8 @@ function shiftAndDrawGear(i) {
     push ();
     rotate((gearslist[i].position * 45) + sin((animFrame/2.1 + 90)+(i*72)));
     // Then this next line vvv places the image with those pieces.
-  image(gearslist[i].file, 0, 0, gearslist[i].progdia, gearslist[i].progdia);
+// image(gearslist[i].file, 0, 0, gearslist[i].progdia, gearslist[i].progdia);
+    drawGearImage(gearslist[i]);
     // This does extra things, like the center display vvv
   pop ();
     push();
@@ -101,7 +102,7 @@ function shiftAndDrawGear(i) {
     gearslist[i].slots[j].x = (gearslist[i].progdia / 2) * cos((gearslist[i].slots[j].pos * 45) + sin((animFrame/2.1 + 90)+(i*72))) + (gearslist[i].progx)
     gearslist[i].slots[j].y = (gearslist[i].progdia / 2) * sin((gearslist[i].slots[j].pos * 45) + sin((animFrame/2.1 + 90)+(i*72))) + (gearslist[i].progy + (Hper * 0.5 * (sin((animFrame * 1.5)+(i*72)))))
     
-    if (gearslist[i].slots[j].card === null) {
+    if (gearslist[i].slots[j].card === null && gearslist[i].slots[j].broke === false) {
     push();
     tint(lerpColor(white, red, gearslist[i].slots[j].displayinvalidplay));
     image(gearslist[i].slots[j].file, gearslist[i].slots[j].x + (sin((gearslist[i].slots[j].displayinvalidplay ** 2)* 720) * gearslist[i].slots[j].w/20), gearslist[i].slots[j].y, gearslist[i].slots[j].w, gearslist[i].slots[j].h);
@@ -156,5 +157,60 @@ function positionGear() {
   } else {
     gearslist[i].progy = gearslist[i].y
   }
+  }
+}
+
+
+function drawGearImage(gear) {
+  let p = player.identity;
+  let dia = gear.progdia;
+
+  // Find the corresponding broken animation frame.
+  let current = objects[p]?.Gear?.indexOf(gear.file);
+  let brokenImg = objects[p]?.GearBroke?.[current];
+
+  // Draw normally if nothing is broken, or if the
+  // identity doesn't have broken gear artwork yet.
+  if (!brokenImg || !gear.slots.some(slot => slot.broke)) {
+    image(gear.file, 0, 0, dia, dia);
+    return;
+  }
+
+  // If every slot is broken, just draw the broken image.
+  if (gear.slots.every(slot => slot.broke)) {
+    image(brokenImg, 0, 0, dia, dia);
+    return;
+  }
+
+  let ctx = drawingContext;
+
+  // Draw the intact regions, then the broken regions.
+  for (let broke of [false, true]) {
+    ctx.save();
+    ctx.beginPath();
+
+    for (let j = 0; j < gear.slots.length; j++) {
+      if (gear.slots[j].broke === broke) {
+
+        let angle = j * Math.PI / 4;
+        let halfSlice = Math.PI / 8;
+
+        // Create a 45-degree radial selection.
+        ctx.moveTo(0, 0);
+        ctx.arc(
+          0, 0, dia,
+          angle - halfSlice,
+          angle + halfSlice
+        );
+        ctx.closePath();
+      }
+    }
+
+    // Only draw inside the selected regions.
+    ctx.clip();
+
+    image(broke ? brokenImg : gear.file, 0, 0, dia, dia);
+
+    ctx.restore();
   }
 }

@@ -87,13 +87,16 @@ function makeSlot(i, gear) {
     // 0 is the center right, 1 is one clockwise movement from there, and so on till 7.
     // this matches the order in the list for "legal slots" for cards. vvv
     pos: i,
-    //Kai's null variable for the slot to hold a card object, now being used for circular reference vvv
+    // am I broken? vvv
+    broke: false,
+    //What card am I holding? vvv
     card: null,
     gear: gear,
     // down the line, more variables will be added
     // including one which may contain a card object
     // that defines the slot's behavior.
     displayinvalidplay: 0
+    
 
 };
   return slot;
