@@ -182,7 +182,7 @@ function drawGearImage(gear) {
     return;
   }
 
-  let ctx = drawingContext;
+  let ctx = drawingContext; 
 
   // Draw the intact regions, then the broken regions.
   for (let broke of [false, true]) {
