@@ -51,18 +51,19 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
 
         // These values determine the fitting result.
         const alignment = textAlign();
-        const ratio = maxHeight / maxWidth;
-
         const cacheKey = JSON.stringify([
             str,
-            ratio.toFixed(4),
+            maxWidth,
+            maxHeight,
             alignment.horizontal,
             alignment.vertical,
             textStyle(),
-            (textLeading() / maxWidth).toFixed(4)
+            textLeading(),
+            finalSize
         ]);
 
         let fittedSize = fontCache.get(cacheKey);
+
 
         // Only measure text if we haven't calculated this before.
         if (fittedSize === undefined) {
@@ -96,12 +97,10 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
                 fontCache.delete(fontCache.keys().next().value);
             }
 
-            fittedSize = low / maxWidth;
+            fittedSize = low;
             fontCache.set(cacheKey, fittedSize);
             }
 
-        // Convert the cached proportion back into an actual font size.
-        fittedSize *= maxWidth;
 
         // Adjust offsets to match the fitted font size.
         let scale = finalSize !== 0 ? fittedSize / finalSize : 1;

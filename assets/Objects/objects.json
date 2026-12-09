@@ -2,7 +2,7 @@
   "Tough": ["Gear"],
   "Panic": [],
   "Wrath": [],
-  "Sorrow": [],
-  "Reason": [],
+  "Sorrow": ["Gear"],
+  "Reason": ["Gear"],
   "Creative": []
 }

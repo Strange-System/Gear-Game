@@ -90,14 +90,6 @@ function rendercards() {
       textSize(cards[i].w * 0.15);
       drawcard(i);
       
-      push();
-      fill(0);
-      noStroke();
-      textAlign(CENTER, CENTER);
-      textSize(cards[i].w * 0.15);
-      //with bettertext, even if text is aligned to right, the box is aligned to center, since rectMODE is still center
-      bettertext(cards[i].title, cards[i].x, cardY-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/10, true);
-      pop();
     }
   }
   // two separate for loops so that hand is rendered after play
@@ -121,9 +113,6 @@ function rendercards() {
       textSize(cards[i].w * 0.15);
       drawcard(i);
       
-
-      //tried moving this inside drawcard(i); and the game wouldn't start
-      // I wish I knew why o_O
 
     }
   }
@@ -262,7 +251,7 @@ function drawcard(i) {
     noStroke();
     textAlign(CENTER, CENTER);
     textSize(cards[i].w * 0.15);
-    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*2/3.5, cards[i].h/10, true);
+    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*4/7, cards[i].h*5/41, true);
     pop();
 
   push();
