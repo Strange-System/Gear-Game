@@ -3,6 +3,6 @@
   "Panic": [],
   "Wrath": [],
   "Sorrow": ["Gear", "GearBroke"],
-  "Reason": ["Gear"],
+  "Reason": ["Gear", "GearBroke"],
   "Creative": []
 }
