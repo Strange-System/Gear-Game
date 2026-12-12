@@ -11,13 +11,13 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         // health bar 
         let healthX= margin +portraitSize + (12/propalscl * Wper); 
         let healthY= height - margin - portraitSize + (115/propalscl * Hper); 
-        let healthW= 190/propalscl * Wper; 
+        let healthW= 190/propalscl * Wper * sqrt(player.maxHealth) / 10; 
         let healthH= 25/propalscl * Wper; 
 
         //status box
-        let statusX= margin +portraitSize + (12/propalscl * Wper);
+        let statusX= margin + portraitSize + (12/propalscl * Wper);
         let statusY= height - margin - portraitSize + (65/propalscl * Hper); 
-        let statusW= 190/propalscl * Wper; 
+        let statusW= 110/propalscl * Wper; 
         let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
 
       
@@ -63,15 +63,24 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         noStroke();
         fill(255);
 
-  textSize(28/9.29 * Hper);
+  textSize(14/9.29 * Hper);
   textAlign(LEFT, TOP);
 
+  push();
+  textAlign(LEFT, CENTER);
   if (statuses.length === 0) {
-    bettertext("No Status Effects", statusX + 10/propalscl * Wper, statusY - statusH + 10/propalscl * Wper);
+    bettertext("No Status Effects", statusX + statusW/10 , statusY - statusH/2, statusW*8/10, statusH*8/10, true);
   } else {
-    for (let i = 0; i < statuses.length; i++) {
-      bettertext(statuses[i], statusX + 10/propalscl * Wper, statusY - statusH + 8/propalscl * Wper + (i * 24/propalscl * Wper));
-    }} 
+     for (let i = 0; i < statuses.length; i++) {
+      bettertext(
+          statuses[i],
+          statusX + statusW/10,
+          statusY - statusH/2 + (i - (statuses.length - 1)/2) * 24/propalscl * Wper,
+          statusW*8/10,
+          (statusH*7/10)/statuses.length,
+          true
+      );}}
+  pop();
  
  // player portrait box
   fill (0);

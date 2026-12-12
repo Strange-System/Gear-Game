@@ -49,7 +49,7 @@ const Fnt = {
 const player = {
   health: 100,
   maxHealth: 100,
-  statuses: [],
+  statuses: ["mania", "fear", "bleed", "poison"],
   image: null,
   imageoverlay: null,
   imageoverlaytwo: null,
@@ -81,7 +81,7 @@ let pas = 1;
 // profile animation speed. 1 Is normal, 2 is 2x as fast, 0.5 is 50% speed
 
 let identitychange = false;
-// this will change to true if the player was a different identity last frame. Makes for snap changes.
+// this will change to true if the player was a different identity last frame. For snap changes.
 
 let lastframeidentity
 // will be the identity equipped last frame, makes identitychange check work

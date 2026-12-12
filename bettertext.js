@@ -112,11 +112,8 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
 
     textSize(finalSize);
 
-    if (textAlign().horizontal === CENTER) {
-        text(str, x+xoff, y+yoff, maxWidth);
-    } else {
-        text(str, x, y, maxWidth);
-    }
+    text(str, x+xoff, y+yoff, maxWidth);
+
 
     pop();
 }
