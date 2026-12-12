@@ -251,7 +251,8 @@ function drawcard(i) {
     bettertext(String(cards[i].energy), FTEO*cards[i].w/108, 0, cards[i].w/5, cards[i].w/5, true, true, true, true)
   }
 
-// note to self, this works GREAT for the single digits, but for the double digits or more it's still really goin wacky.
+// note to self, this works GREAT for the single digits (specifically the 5 cost test, but I assume it'd work just as well for other single digit numbers)
+// but for the double digits or more it's still really goin wacky.
 // which would make me think the first offset applied to all three would be best but it seems like when you get to more
 // digits, the individual identities have it wrongly offset in different ways
 // so idk WHAT is going on here ^^^
