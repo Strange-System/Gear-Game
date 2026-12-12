@@ -44,12 +44,16 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     strokeWeight(2/9.29 * Hper)
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
     // text on button
-    noStroke();
+
     fill("white")
     textSize(14/9.29 * Hper)
     rectMode(CENTER)
     textAlign(CENTER, CENTER)
-    bettertext("End Turn", endTurn.X+endTurn.W/2, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
+    // TODO: Add MANUAL adjustments BY IDENTITY to this vvv
+    // Unless you are smarter than me, I promise there is NOT a neat and easy trick to fix it. I have no clue why it's offset. I tackled it for two hours
+    // and basically ended up going back to the original thing.
+    // Unless you're smarter than me, DO IT MANUALLY I SWEAR vvv
+    bettertext("End Turn", endTurn.X+endTurn.W/2, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true, true, true, true)
    pop()
     
 
@@ -403,11 +407,11 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           const FTMEO = 0.6
           //find the magnify energy offset
           if (String(cards[i].energy).length <= 1) {
-            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/36, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/36, 0, magnifyLens.w/5, magnifyLens.w/5, true, true, true, true)
           } else if (String(cards[i].energy).length <= 2) {
-            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/72, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/72, 0, magnifyLens.w/5, magnifyLens.w/5, true, true, true, true)
           } else {
-            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/108, 0, magnifyLens.w/6, magnifyLens.w/6, true)
+            bettertext(String(cards[i].energy), FTMEO*magnifyLens.w/108, 0, magnifyLens.w/5, magnifyLens.w/5, true, true, true, true)
           }
           pop();
         }

@@ -4,7 +4,7 @@ const refWconst = (929 * 16 / 9) / 100;
 const bettertextCache = new Map();
 // cache system to optimize!!! ^^^ yippee!!!
 
-function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doaligny = true) {
+function bettertext(str, x, y, maxWidth, maxHeight, dofit = false, doalignx = true, doaligny = true, safetyBuffer = false) {
     push();
     
     let xoff = 0;
@@ -38,7 +38,17 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doal
     str = String(str);
 
     if (dofit && maxWidth > 0 && maxHeight > 0 && str.length > 0) {
+        let sw = safetyBuffer && stroke() ? strokeWeight() : 0;
+
+        let fitWidth = safetyBuffer
+            ? maxWidth - sw - Wper/20
+            : maxWidth;
+
+        let fitHeight = safetyBuffer
+            ? maxHeight - sw - Hper/10
+            : maxHeight;
         textWrap(WORD);
+        
 
         // Separate caches for different fonts.
         const font = textFont();
@@ -53,8 +63,8 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doal
         const alignment = textAlign();
         const cacheKey = JSON.stringify([
             str,
-            maxWidth,
-            maxHeight,
+            fitWidth,
+            fitHeight,
             alignment.horizontal,
             alignment.vertical,
             textStyle(),
@@ -70,10 +80,10 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doal
 
             function fits(size) {
                 textSize(size);
-                let bounds = textBounds(str, 0, 0, maxWidth);
+                let bounds = textBounds(str, 0, 0, fitWidth);
 
-                return bounds.w <= maxWidth &&
-                       bounds.h <= maxHeight;
+                return bounds.w <= fitWidth &&
+                    bounds.h <= fitHeight;
             }
 
             let low = 0;
@@ -112,8 +122,10 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doal
 
     textSize(finalSize);
 
-    text(str, x+(doalignx ? xoff : 0), y+(doaligny ? yoff : 0), maxWidth);
+text(str, x+(doalignx ? xoff : 0),
+          y+(doaligny ? yoff : 0),
+          maxWidth);
 
+pop();
 
-    pop();
 }

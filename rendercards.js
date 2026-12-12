@@ -244,12 +244,20 @@ function drawcard(i) {
   const FTEO = 0.6;
   // Find the energy offset
   if (String(cards[i].energy).length <= 1) {
-    bettertext(String(cards[i].energy), FTEO*cards[i].w/36, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/36, 0, cards[i].w/5, cards[i].w/5, true, true, true, true)
   } else if (String(cards[i].energy).length <= 2) {
-    bettertext(String(cards[i].energy), FTEO*cards[i].w/72, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/72, 0, cards[i].w/5, cards[i].w/5, true, true, true, true)
   } else {
-    bettertext(String(cards[i].energy), FTEO*cards[i].w/108, 0, cards[i].w/6, cards[i].w/6, true)
+    bettertext(String(cards[i].energy), FTEO*cards[i].w/108, 0, cards[i].w/5, cards[i].w/5, true, true, true, true)
   }
+
+// note to self, this works GREAT for the single digits, but for the double digits or more it's still really goin wacky.
+// which would make me think the first offset applied to all three would be best but it seems like when you get to more
+// digits, the individual identities have it wrongly offset in different ways
+// so idk WHAT is going on here ^^^
+// TODO: Figure this shit out. Did I forget to align text to center or something?
+// Be very careful though because the manual offset system was the closest and most effective out of 2 hours of bugfixing... so don't be stupid
+
   pop();
 
     push();
