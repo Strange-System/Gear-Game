@@ -46,8 +46,9 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     // text on button
     fill("white")
     textSize(14/9.29 * Hper)
+    rectMode(CENTER)
     textAlign(CENTER, CENTER)
-    bettertext("End Turn", endTurn.X+endTurn.W/9, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
+    bettertext("End Turn", endTurn.X+endTurn.W/2, endTurn.Y + endTurn.H/2, endTurn.W*.8, endTurn.H*.8, true)
    pop()
     
 

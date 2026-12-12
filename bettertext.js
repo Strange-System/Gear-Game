@@ -4,7 +4,7 @@ const refWconst = (929 * 16 / 9) / 100;
 const bettertextCache = new Map();
 // cache system to optimize!!! ^^^ yippee!!!
 
-function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
+function bettertext(str, x, y, maxWidth, maxHeight, dofit, doalignx = true, doaligny = true) {
     push();
     
     let xoff = 0;
@@ -112,7 +112,7 @@ function bettertext(str, x, y, maxWidth, maxHeight, dofit) {
 
     textSize(finalSize);
 
-    text(str, x+xoff, y+yoff, maxWidth);
+    text(str, x+(doalignx ? xoff : 0), y+(doaligny ? yoff : 0), maxWidth);
 
 
     pop();
