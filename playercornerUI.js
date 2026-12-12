@@ -44,6 +44,7 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     strokeWeight(2/9.29 * Hper)
     rect(endTurn.X, endTurn.Y, endTurn.W, endTurn.H, 8/propalscl * Wper)
     // text on button
+    noStroke();
     fill("white")
     textSize(14/9.29 * Hper)
     rectMode(CENTER)
