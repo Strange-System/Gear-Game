@@ -49,7 +49,7 @@ const Fnt = {
 const player = {
   health: 100,
   maxHealth: 100,
-  statuses: ["mania", "fear", "bleed", "poison"],
+  statuses: [],
   image: null,
   imageoverlay: null,
   imageoverlaytwo: null,
