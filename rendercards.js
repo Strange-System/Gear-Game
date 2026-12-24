@@ -45,9 +45,9 @@ class Card {
   // the Ab components are abilities.
   // The str components are strings. Will soon be removed from the function inputs, and be automated.
   // when inputting abilities, put it in the format of an array like so:
-  // [ () => ability1(details) , () => ability2(details) ]
+  // [ makeability1(inputs), makeability2(inputs) ]
   // etc.
-  constructor(title, energy, TAb, Tstr, WAb, Wstr, RAb, Rstr, CAb, Cstr, PAb, Pstr, SAb, Sstr, playables, x, y, w) {
+  constructor(title, energy, TAb, WAb, RAb, CAb, PAb, SAb, playables, x, y, w) {
     this.x = x;
     this.y = y;
     this.w = w;
@@ -59,12 +59,12 @@ class Card {
     this.CAb = CAb;
     this.PAb = PAb;
     this.SAb = SAb;
-    this.Tough = Tstr;
-    this.Wrath = Wstr;
-    this.Panic = Pstr;
-    this.Creative = Cstr;
-    this.Sorrow = Sstr;
-    this.Reason = Rstr;
+    this.Tough = getAbilityText(TAb);
+    this.Wrath = getAbilityText(WAb);
+    this.Panic = getAbilityText(PAb);
+    this.Creative = getAbilityText(CAb);
+    this.Sorrow = getAbilityText(SAb);
+    this.Reason = getAbilityText(RAb);
     this.slot = null;
     this.handX = x;
     this.handY = y;
@@ -75,7 +75,50 @@ class Card {
   get h() {
     return this.w * 7/5;
   }
+
+  dealDamage(num, times = 1, target = "choose") {
+    dealDamage(this, num, times, target);
+  }
 }
+
+
+      // a code for constructing ability description strings based on what the abilities are.
+      function getAbilityText(abilities) {
+
+          if (!abilities || abilities.length === 0) {
+              return null;
+          }
+
+          let descriptions = [];
+
+          for (const ability of abilities) {
+
+              if (ability.type === "dealDamage") {
+
+                  let str = `Deal ${ability.num} damage`;
+
+                  if (ability.times > 1) {
+                      str += ` ${ability.times} times`;
+                  }
+
+                  if (ability.target === "randomonce") {
+                      str += " to a random enemy";
+                  } else if (ability.target === "randomeach") {
+                      str += " to random enemies";
+                  }
+
+                  descriptions.push(str + ".");
+              }
+              if (ability.type === "doNothing") {
+                  let str = "Do nothing";
+                  descriptions.push(str + ".");
+              }
+          }
+
+          return descriptions.length > 0 ? descriptions.join("\n") : null;
+      }
+
+
 //Kai's code for card placement and selection
 function rendercards() {
   push();
