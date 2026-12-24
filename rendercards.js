@@ -79,6 +79,10 @@ class Card {
   dealDamage(num, times = 1, target = "choose") {
     dealDamage(this, num, times, target);
   }
+
+  doNothing() {
+    doNothing(this);
+  }
 }
 
 

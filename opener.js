@@ -182,8 +182,8 @@ async function setup() {
 
   initGear();
 
-  cards.push(new Card("Test", 5, [], [], [], [], [], [],  [1,1,1,1,1,1,1,1], 40 * Wper, 90 * Hper, 7 * Wper));
-  cards.push(new Card("Test", 25, [], [], [], [], [], [],  [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", 5, [makeDoNothing()], [makeDoNothing()], [makeDoNothing()], [makeDoNothing()], [makeDoNothing()], [makeDoNothing()],  [1,1,1,1,1,1,1,1], 40 * Wper, 90 * Hper, 7 * Wper));
+  cards.push(new Card("Test", 25, [makeDealDamage(25, 1, "choose")], [], [], [], [makeDealDamage(5, 5, "randomeach")], [],  [1,1,1,1,1,1,0,1], 50 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("Test", 100, [], [], [], [], [], [],  [0,0,0,1,0,1,1,0], 60 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("Also a test", 10, [], [], [], [], [], [], [1,1,0,0,0,0,0,1], 70 * Wper, 90 * Hper, 7 * Wper));
   cards.push(new Card("But oh dear, what happens if you put a lot of text in?", 15, [], [], [], [], [], [], [1,1,1,0,0,0,0,1], 80 * Wper, 90 * Hper, 7 * Wper));

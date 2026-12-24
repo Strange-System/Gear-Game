@@ -1,4 +1,4 @@
-function makeDamageAbility(num, times = 1, target = "choose") {
+function makeDealDamage(num, times = 1, target = "choose") {
 
     const ability = function() {
         this.dealDamage(num, times, target);
@@ -20,3 +20,18 @@ function dealDamage(card, num, times = 1, target = "choose") {
 // random means a random opponent. Opponents never need their own version of this
 // because there's only one player.
 }
+
+function makeDoNothing() {
+
+    const ability = function() {
+        this.doNothing();
+    };
+
+    ability.type = "doNothing";
+    // ability.var1 = var1;
+
+    return ability;
+
+}
+
+function doNothing(card) {}
