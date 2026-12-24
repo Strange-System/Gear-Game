@@ -42,6 +42,11 @@
     // and then a series of sub-lists for cards wherever else they may be.
 
 class Card {
+  // the Ab components are abilities.
+  // The str components are strings. Will soon be removed from the function inputs, and be automated.
+  // when inputting abilities, put it in the format of an array like so:
+  // [ () => ability1(details) , () => ability2(details) ]
+  // etc.
   constructor(title, energy, TAb, Tstr, WAb, Wstr, RAb, Rstr, CAb, Cstr, PAb, Pstr, SAb, Sstr, playables, x, y, w) {
     this.x = x;
     this.y = y;
