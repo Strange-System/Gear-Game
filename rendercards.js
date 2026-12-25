@@ -83,6 +83,14 @@ class Card {
   doNothing() {
     doNothing(this);
   }
+
+  pass(id) {
+    pass(this, id);
+  }
+
+  heal(num, times = 1) {
+    heal(this, num, times)
+  }
 }
 
 
@@ -113,8 +121,27 @@ class Card {
 
                   descriptions.push(str + ".");
               }
+
               if (ability.type === "doNothing") {
                   let str = "Do nothing";
+                  descriptions.push(str + ".");
+              }
+
+              if (ability.type === "pass") {
+
+                  let str = `Pass to ${ability.id}`;
+
+                  descriptions.push(str + ".");
+              }
+
+              if (ability.type === "heal") {
+
+                  let str = `Heal ${ability.num} hp`;
+
+                  if (ability.times > 1) {
+                      str += ` ${ability.times} times`;
+                  }
+
                   descriptions.push(str + ".");
               }
           }
