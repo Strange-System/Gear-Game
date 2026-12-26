@@ -78,14 +78,19 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
     bettertext("No Status Effects", statusX + statusW/10 , statusY - statusH/2, statusW*8/10, statusH*8/10, true);
   } else {
      for (let i = 0; i < statuses.length; i++) {
+      const statusDefinition = statusDefinitions[statuses[i]];
+      push();
+      fill(statusDefinition?.color ?? "#ffffff");
       bettertext(
-          statuses[i],
+          statusDefinition?.name ?? statuses[i],
           statusX + statusW/10,
           statusY - statusH/2 + (i - (statuses.length - 1)/2) * 24/propalscl * Wper,
           statusW*8/10,
           (statusH*7/10)/statuses.length,
           true
-      );}}
+      );
+      pop();
+    }}
   pop();
  
  // player portrait box
@@ -333,7 +338,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Tough), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Tough), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else if (card.Wrath !== null && mouseOverAbility(1, 0)) {
           push();
@@ -343,7 +348,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Wrath), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Wrath), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else if (card.Reason !== null && mouseOverAbility(0, 1)) {
           push();
@@ -353,7 +358,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Reason), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Reason), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else if (card.Creative !== null && mouseOverAbility(1, 1)) {
           push();
@@ -363,7 +368,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Creative), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Creative), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else if (card.Panic !== null && mouseOverAbility(0, 2)) {
           push();
@@ -373,7 +378,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Panic), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Panic), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else if (card.Sorrow !== null && mouseOverAbility(1, 2)) {
           push();
@@ -383,7 +388,7 @@ function magnify(portx, porty, portw, porth, propalscl, playerImage) {
           rect(magnifyLens.x+magnifyLens.w/2, magnifyLens.y+magnifyLens.h/2, magnifyLens.w, magnifyLens.h, magnifyLens.w/6)
           noStroke();
           fill('#000000');
-          bettertext(String(cards[i].Sorrow), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true)
+          bettertext(String(cards[i].Sorrow), magnifyLens.x+magnifyLens.w/1.95, magnifyLens.y+magnifyLens.h/2, magnifyLens.w*.8, magnifyLens.h*.8, true, true, true, false, true)
           pop();
         } else {
           push();

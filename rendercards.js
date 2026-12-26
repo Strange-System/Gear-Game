@@ -234,7 +234,7 @@ function drawcard(i) {
     rect(cards[i].x - cellW/2, cards[i].y + top + cellH/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Tough), cards[i].x - cellW/2.1, cards[i].y + top + cellH/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Tough), cards[i].x - cellW/2.1, cards[i].y + top + cellH/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
   
@@ -246,7 +246,7 @@ function drawcard(i) {
     rect(cards[i].x + cellW/2, cards[i].y + top + cellH/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Wrath), cards[i].x + cellW/1.9, cards[i].y + top + cellH/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Wrath), cards[i].x + cellW/1.9, cards[i].y + top + cellH/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
 
@@ -258,7 +258,7 @@ function drawcard(i) {
     rect(cards[i].x - cellW/2, cards[i].y + top + cellH*3/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Reason), cards[i].x - cellW/2.1, cards[i].y + top + cellH*3/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Reason), cards[i].x - cellW/2.1, cards[i].y + top + cellH*3/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
 
@@ -270,7 +270,7 @@ function drawcard(i) {
     rect(cards[i].x + cellW/2, cards[i].y + top + cellH*3/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Creative), cards[i].x + cellW/1.9, cards[i].y + top + cellH*3/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Creative), cards[i].x + cellW/1.9, cards[i].y + top + cellH*3/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
 
@@ -282,7 +282,7 @@ function drawcard(i) {
     rect(cards[i].x - cellW/2, cards[i].y + top + cellH*5/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Panic), cards[i].x - cellW/2.1, cards[i].y + top + cellH*5/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Panic), cards[i].x - cellW/2.1, cards[i].y + top + cellH*5/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
 
@@ -294,7 +294,7 @@ function drawcard(i) {
     rect(cards[i].x + cellW/2, cards[i].y + top + cellH*5/2, cellW - w/24, cellH - w/24)
     noStroke();
     fill('#000000');
-    bettertext(String(cards[i].Sorrow), cards[i].x + cellW/1.9, cards[i].y + top + cellH*5/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true)
+    bettertext(String(cards[i].Sorrow), cards[i].x + cellW/1.9, cards[i].y + top + cellH*5/2, (cellW - w/24 - cards[i].w/10), (cellH - w/24 - cards[i].h/10), true, true, true, false, true)
     pop();
   }
 
