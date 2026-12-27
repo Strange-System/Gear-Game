@@ -14,11 +14,13 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
         let healthW= 190/propalscl * Wper * sqrt(player.maxHealth) / 10; 
         let healthH= 25/propalscl * Wper; 
 
+        const visibleStatuses = [...new Set(statuses)].sort();
+
         //status box
         let statusX= margin + portraitSize + (12/propalscl * Wper);
         let statusY= height - margin - portraitSize + (65/propalscl * Hper); 
         let statusW= 110/propalscl * Wper; 
-        let statusH= max(36, statuses.length * 24 + 12)/propalscl * Wper;
+        let statusH= max(36, visibleStatuses.length * 24 + 12)/propalscl * Wper;
 
       
         
@@ -77,20 +79,28 @@ function renderplayerUI(health, maxHealth, statuses, playerImage) {
   if (statuses.length === 0) {
     bettertext("No Status Effects", statusX + statusW/10 , statusY - statusH/2, statusW*8/10, statusH*8/10, true);
   } else {
-     for (let i = 0; i < statuses.length; i++) {
-      const statusDefinition = statusDefinitions[statuses[i]];
-      push();
-      fill(statusDefinition?.color ?? "#ffffff");
-      bettertext(
-          statusDefinition?.name ?? statuses[i],
-          statusX + statusW/10,
-          statusY - statusH/2 + (i - (statuses.length - 1)/2) * 24/propalscl * Wper,
-          statusW*8/10,
-          (statusH*7/10)/statuses.length,
-          true
-      );
-      pop();
-    }}
+    for (let i = 0; i < visibleStatuses.length; i++) {
+
+        const status = visibleStatuses[i];
+        const statusDefinition = statusDefinitions[status];
+
+        const count = statuses.filter(s => s === status).length;
+
+        push();
+        fill(statusDefinition?.color ?? "#ffffff");
+
+        bettertext(
+            `${statusDefinition?.name ?? status} ${count}`,
+            statusX + statusW/10,
+            statusY - statusH/2 + (i - (visibleStatuses.length - 1)/2) * 24/propalscl * Wper,
+            statusW*8/10,
+            (statusH*7/10)/visibleStatuses.length,
+            true
+        );
+
+        pop();
+    }
+  }
   pop();
  
  // player portrait box

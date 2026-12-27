@@ -55,7 +55,7 @@ class Card {
     this.title = String(title);
     this.TAb = TAb;
     this.WAb = WAb;
-    this.RAb = RAb;
+    this.RAb = RAb; 
     this.CAb = CAb;
     this.PAb = PAb;
     this.SAb = SAb;
@@ -90,6 +90,10 @@ class Card {
 
   heal(num, times = 1) {
     heal(this, num, times)
+  }
+
+  block(num, times = 1) {
+    block(this, num, times)
   }
 
   applyStatus(target, statone, onecount, stattwo, twocount, statthree, threecount) {
@@ -141,6 +145,17 @@ class Card {
               if (ability.type === "heal") {
 
                   let str = `Heal ${ability.num} hp`;
+
+                  if (ability.times > 1) {
+                      str += ` ${ability.times} times`;
+                  }
+
+                  descriptions.push(str + ".");
+              }
+
+              if (ability.type === "block") {
+
+                  let str = `Gain ${ability.num} block`;
 
                   if (ability.times > 1) {
                       str += ` ${ability.times} times`;
@@ -372,7 +387,7 @@ function drawcard(i) {
     noStroke();
     textAlign(CENTER, CENTER);
     textSize(cards[i].w * 0.15);
-    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*4/7, cards[i].h*5/41, true);
+    bettertext(cards[i].title, cards[i].x, cards[i].y-(cards[i].h * 0.4), cards[i].w*4/7, cards[i].h*5/41, true, true, true, true);
     pop();
 
   push();

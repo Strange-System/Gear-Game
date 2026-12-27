@@ -96,3 +96,20 @@ function applyStatus(card, target, statone, onecount, stattwo, twocount, statthr
 // random means a random opponent.
 // player is for enemies and means to apply statuses to the player.
 }
+
+function makeBlock(num, times = 1) {
+
+    const ability = function() {
+        this.block(num, times);
+    };
+
+    ability.type = "block";
+    ability.num = num;
+    ability.times = times;
+
+    return ability;
+}
+
+function block(card, num, times) {
+// TODO: make object "card" do "num" blocking "times" times, to self.
+}
