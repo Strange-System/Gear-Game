@@ -69,3 +69,30 @@ function makeHeal(num, times = 1) {
 function heal(card, num, times) {
 // TODO: make object "card" do "num" healing "times" times, to self.
 }
+
+function makeApplyStatus(target = "self", statone, onecount, stattwo = null, twocount = 0, statthree = null, threecount = 0) {
+
+    const ability = function() {
+        this.applyStatus(target, statone, onecount, stattwo, twocount, statthree, threecount);
+    };
+
+    ability.type = "applyStatus";
+    ability.target = target;
+    ability.statone = statone;
+    ability.onecount = onecount;
+    ability.stattwo = stattwo;
+    ability.twocount = twocount;
+    ability.statthree = statthree;
+    ability.threecount = threecount;
+
+    return ability;
+}
+
+function applyStatus(card, target, statone, onecount, stattwo, twocount, statthree, threecount) {
+// TODO: apply status 1 (and optional 2 or 3) to target.
+// "target" can be self, choose, random, or player.
+// self means you "gain" instead of "apply." Can apply either way.
+// choose means it will prompt the player to choose unless there is only one opponent.
+// random means a random opponent.
+// player is for enemies and means to apply statuses to the player.
+}

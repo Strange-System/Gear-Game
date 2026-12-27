@@ -91,6 +91,10 @@ class Card {
   heal(num, times = 1) {
     heal(this, num, times)
   }
+
+  applyStatus(target, statone, onecount, stattwo, twocount, statthree, threecount) {
+    applyStatus(this, target, statone, onecount, stattwo, twocount, statthree, threecount)
+  }
 }
 
 
@@ -141,6 +145,29 @@ class Card {
                   if (ability.times > 1) {
                       str += ` ${ability.times} times`;
                   }
+
+                  descriptions.push(str + ".");
+              }
+
+              if (ability.type === "applyStatus") {
+
+                let str;
+
+                if (ability.target === "self") {
+                      str = `Gain ${ability.onecount} ${ability.statone}`;
+                  } else {
+                      str = `Apply ${ability.onecount} ${ability.statone}`;
+                  }
+
+                if (ability.statthree !== null) {
+                  str += `, ${ability.twocount} ${ability.stattwo}, and ${ability.threecount} ${ability.statthree}`;
+                } else if (ability.stattwo !== null) {
+                  str += ` and ${ability.twocount} ${ability.stattwo}`;
+                }
+
+                if (ability.target === "random") {
+                  str += " to a random enemy";
+                }
 
                   descriptions.push(str + ".");
               }
