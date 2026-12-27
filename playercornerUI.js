@@ -226,7 +226,7 @@ let onepercent = floor(random(1,101))
 
           player.image = frames[(current + 1) % frames.length];
         }
-  } else if (player.statuses.includes("manic") && profiles[p]?.Manic?.length > 0) {
+  } else if (player.statuses.includes("manic") && profiles[p]?.Manic?.length > 0 || player.statuses.includes("rage") && profiles[p]?.Manic?.length > 0) {
         if (millis() - latestprofanim >= 200/pas) {
           let frames = profiles[p].Manic;
           let current = frames.indexOf(player.image);
