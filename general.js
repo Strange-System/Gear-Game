@@ -49,7 +49,7 @@ function drawBG() {
 
   let p = player.identity;
 
-  if (p === "Tough" || p === "Wrath") {
+  if (p === "Tough" || p === "Wrath" || p === "Panic") {
     push();
     fill(0);
     noStroke();

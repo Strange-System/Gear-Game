@@ -1,6 +1,6 @@
 {
   "Tough": ["Gear", "GearBroke"],
-  "Panic": [],
+  "Panic": ["Gear", "GearBroke"],
   "Wrath": ["Gear", "GearBroke"],
   "Sorrow": ["Gear", "GearBroke"],
   "Reason": ["Gear", "GearBroke"],
